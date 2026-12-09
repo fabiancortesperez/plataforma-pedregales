@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  Index.html — Mentoring Neurocognitivo y Sociograma · Colegio Pedregales (versión 3)
+  Ingreso con código · Perfiles Mentor / Administrador · Panel por semestre con metas e informes.
+-->
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--tx:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#0f766e;--pri2:#115e59;--pri-soft:#ccfbf1;
+    --ok-soft:#dcfce7;--warn-soft:#fef9c3;--err:#b91c1c;--err-soft:#fee2e2;--neg:#be123c;--r:14px}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:10;background:#0f172a;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header .t{font-weight:700;font-size:17px;line-height:1.2;flex:1;min-width:180px}
+  header .t small{display:block;font-weight:400;font-size:13px;color:#cbd5e1}
+  header .u{font-size:14px;text-align:right;line-height:1.3}
+  header .u b{display:block} header .u span{color:#cbd5e1;font-size:12px}
+  header a.inicio{border:1px solid #334155;background:#1e293b;color:#fff;border-radius:10px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none}
+  header button{border:1px solid #334155;background:#1e293b;color:#fff;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}
+  main{max-width:960px;margin:0 auto;padding:16px 16px 70px}
+  .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .menu button{border:2px solid var(--line);background:var(--card);border-radius:var(--r);padding:12px 6px;font-weight:700;font-size:15px;cursor:pointer}
+  .menu button span{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+  .menu button.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri2)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+  h2{font-size:21px;margin:0 0 4px} h3{font-size:16px;margin:0 0 8px}
+  .sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;align-items:end}
+  label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+  .hint{font-weight:400;color:var(--mut);font-size:13px}
+  select,textarea,input[type=text],input[type=number],input[type=datetime-local],input[type=password],input[inputmode=numeric]{width:100%;min-height:48px;border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;background-color:#fff;-webkit-appearance:none;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+  textarea{min-height:96px;resize:vertical}
+  select:focus,textarea:focus,input:focus{outline:3px solid #99f6e4;border-color:var(--pri)}
+  .ciclo{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+  .ciclo b.tt{display:block;color:#5b21b6;font-size:15px;margin-bottom:4px} .ciclo p{margin:4px 0}
+  .estados{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .estado{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 6px;cursor:pointer;font-weight:600;min-height:58px}
+  .estado.on{border-color:var(--pri);background:var(--pri-soft)}
+  .check{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+  .check input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--pri)}
+  .check.on{background:#f0fdf4;border-color:#bbf7d0}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-top:16px;background:#fff;cursor:pointer}
+  .switch .txt b{display:block} .switch .txt span{font-size:13px;color:var(--mut)}
+  .switch input{position:absolute;opacity:0;pointer-events:none}
+  .slider{flex:none;width:54px;height:32px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s}
+  .slider::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+  .switch input:checked+.slider{background:var(--err)} .switch input:checked+.slider::after{left:25px}
+  .switch.on{border-color:#fecaca;background:#fef2f2}
+  #tiposAlerta{margin-top:8px} #tiposAlerta .check.on{background:#fef2f2;border-color:#fecaca}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:17px;cursor:pointer;margin-top:18px;text-decoration:none}
+  .btn:active{background:var(--pri2)} .btn[disabled]{opacity:.6}
+  .btn.sec{background:#fff;color:var(--tx);border:1px solid #cbd5e1;font-weight:600;font-size:15px;min-height:46px;margin-top:10px}
+  .ag{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+  .ag:first-child{border-top:0} .ag .n{font-weight:600} .ag .m{font-size:13px;color:var(--mut)}
+  .ag .acc{display:flex;gap:6px;flex:none}
+  .ag .acc button{min-height:42px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:0 12px;cursor:pointer}
+  .ag .acc .go{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+  .comp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .comp:first-child{border-top:0} .comp .n{font-weight:600}
+  .tog{display:flex;gap:6px;flex:none}
+  .tog button{min-width:92px;min-height:42px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-size:14px;cursor:pointer}
+  .tog .pos.on{background:#15803d;border-color:#15803d;color:#fff} .tog .neg.on{background:var(--neg);border-color:var(--neg);color:#fff}
+  .vacio{color:var(--mut);text-align:center;padding:16px 6px}
+  /* Panel */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:24px;line-height:1.2} .kpi span{font-size:13px;color:var(--mut)}
+  .tabla{width:100%;border-collapse:collapse;font-size:14px}
+  svg.socio{width:100%;max-width:680px;display:block;margin:0 auto}
+  .leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin-top:8px;justify-content:center}
+  .leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .leyenda i.ln{width:22px;height:0;border-radius:0;border-top:2px solid #0f766e;opacity:.6} .leyenda i.ln.mu{border-top-width:3px;opacity:1} .leyenda i.ln.re{border-top:2px dashed #dc2626}
+  .tabla th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .tabla td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .tabla tr.click{cursor:pointer} .tabla tr.click:hover{background:#f8fafc}
+  .barra{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;min-width:70px}
+  .barra i{display:block;height:100%;background:var(--pri)}
+  .pill{display:inline-block;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:600}
+  .pill.ok{background:var(--ok-soft);color:#166534} .pill.no{background:var(--warn-soft);color:#854d0e}
+  .scroll{overflow-x:auto}
+  details.est{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  details.est summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  details.est summary::-webkit-details-marker{display:none}
+  details.est .cuerpo{padding:0 14px 12px}
+  .ses{border-top:1px dashed var(--line);padding:10px 0;font-size:14px}
+  .ses b{color:#334155} .ses .al{color:var(--err);font-weight:600}
+  #msg{display:none;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+  #msg.ok{display:block;background:var(--ok-soft);color:#14532d;border:1px solid #bbf7d0}
+  #msg.err{display:block;background:var(--err-soft);color:#7f1d1d;border:1px solid #fecaca}
+  #msg small{display:block;margin-top:4px;opacity:.9}
+  #cargando{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;gap:12px;font-weight:600}
+  .spin{width:40px;height:40px;border:4px solid var(--pri-soft);border-top-color:var(--pri);border-radius:50%;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  .login{max-width:420px;margin:40px auto}
+  .oculto{display:none!important}
+  @media (max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.menu{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.tog button{min-width:74px}.ag{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t" id="tit">Mentoring<small>Prekínder a 4° Medio · PEI + PASOS UANDES</small></div>
+  <div class="u oculto" id="usr"><b id="uNom"></b><span id="uRol"></span></div>
+  <a id="bInicio" class="inicio oculto" target="_top">⌂ Inicio</a>
+  <button id="bSalir" class="oculto" onclick="salir()">Salir</button>
+</header>
+
+<main>
+  <!-- ===================== INGRESO ===================== -->
+  <section id="vLogin" class="oculto">
+    <div class="card login">
+      <h2>Ingresar</h2>
+      <p class="sub">Escribe tu código personal de 6 dígitos. Lo entrega el administrador de Mentoring.</p>
+      <input id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Código de 6 dígitos" onkeydown="if(event.key==='Enter')ingresar()">
+      <button class="btn" onclick="ingresar()">Ingresar</button>
+      <p id="lPortal" class="sub oculto" style="margin-top:14px;text-align:center"><a id="aPortal" target="_top">← Entrar desde la Plataforma Pedregales</a></p>
+    </div>
+  </section>
+
+  <div id="app" class="oculto">
+    <nav class="menu">
+      <button id="tA" onclick="ver('agenda')">📅 Agendar<span>Sesiones</span></button>
+      <button id="tM" class="on" onclick="ver('mentoring')">🧠 Mentoring<span>Entrevista</span></button>
+      <button id="tS" onclick="ver('socio')">🤝 Sociograma<span>Curso</span></button>
+      <button id="tP" onclick="ver('panel')">📊 <b id="tPt">Panel</b><span>Avance y metas</span></button>
+    </nav>
+
+    <div id="msg" role="status" aria-live="polite"></div>
+
+    <!-- AGENDAR -->
+    <section id="vAgenda" class="oculto">
+      <div class="card">
+        <h2>Agendar Mentoring</h2>
+        <p class="sub">Registra la sesión y crea el evento en Google Calendar. Al agendar no se envían correos: la familia recibe el informe una vez realizado el Mentoring.</p>
+        <div class="grid2">
+          <div><label for="aCurso">Curso</label><select id="aCurso" onchange="llenarEst('a')"></select></div>
+          <div><label for="aEst">Estudiante</label><select id="aEst" onchange="infoContacto()" disabled></select></div>
+        </div>
+        <label for="aFecha">Fecha y hora</label>
+        <input type="datetime-local" id="aFecha">
+        <p class="hint" id="aInfo"></p>
+        <input type="hidden" id="aAviso">
+        <button class="btn" id="bA" onclick="agendar()">Agendar sesión</button>
+      </div>
+      <div class="card"><h3>Próximas sesiones</h3><div id="lista"></div></div>
+    </section>
+
+    <!-- MENTORING -->
+    <section id="vMentoring">
+      <div class="card">
+        <h2>Entrevista de Mentoring</h2>
+        <p class="sub" id="mOrigen">El formulario se adapta al ciclo del estudiante.</p>
+        <div class="grid2">
+          <div><label for="mCurso">Curso</label><select id="mCurso" onchange="llenarEst('m')"></select></div>
+          <div><label for="mEst">Estudiante</label><select id="mEst" onchange="pintarCiclo()" disabled></select></div>
+        </div>
+        <div id="mCiclo"></div>
+      </div>
+      <div id="mForm" class="oculto">
+        <div class="card"><h3>1. Estado emocional inicial</h3><div class="estados" id="mEstados"></div></div>
+        <div class="card"><h3>2. Revisión de hábitos <span class="hint">· marca lo que ya cumple; lo demás se informa como “a reforzar”</span></h3><div id="mChecklist"></div></div>
+        <div class="card">
+          <h3>3. Foco PASOS UANDES</h3>
+          <div class="grid2">
+            <div><label for="mVirtud">Virtud trabajada</label><select id="mVirtud"></select></div>
+            <div id="mEstrWrap"><label for="mEstr">Estrategia de estudio</label><select id="mEstr"></select></div>
+          </div>
+          <label for="mObs">Observaciones <span class="hint">· breves y descriptivas, sin diagnósticos. No se envían a la familia.</span></label>
+          <textarea id="mObs" maxlength="1500"></textarea>
+          <label for="mAcu">Compromiso para la próxima sesión</label>
+          <textarea id="mAcu" maxlength="1500" placeholder="Ej.: Hará un mapa conceptual de Ciencias antes del jueves y lo traerá a la próxima sesión."></textarea>
+          <label class="switch" id="swWrap" for="mAlerta">
+            <span class="txt"><b>🔴 Alerta para Convivencia Escolar</b><span>Aviso reservado. No se informa a la familia.</span></span>
+            <input type="checkbox" id="mAlerta" onchange="toggleAlerta()"><span class="slider" aria-hidden="true"></span>
+          </label>
+          <div id="tiposAlerta" class="oculto"></div>
+          <button class="btn" id="bM" onclick="guardarM()">Guardar y enviar informe a la familia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIOGRAMA -->
+    <section id="vSocio" class="oculto">
+      <div class="card">
+        <h2>Registro Sociograma</h2>
+        <p class="sub">Información reservada: queda solo en la planilla.</p>
+        <div class="grid2">
+          <div><label for="sCurso">Curso</label><select id="sCurso" onchange="llenarEst('s')"></select></div>
+          <div><label for="sEst">Estudiante que responde</label><select id="sEst" onchange="pintarComp()" disabled></select></div>
+        </div>
+        <label>Compañeros/as</label>
+        <div class="hint" style="margin-bottom:6px">✅ Elige: con quién le gusta estar o trabajar · ✖️ Rechaza: con quién prefiere no estar</div>
+        <div id="sComp" class="vacio">Elige un estudiante.</div>
+        <label for="sObs">Observación</label>
+        <textarea id="sObs" maxlength="1500"></textarea>
+        <button class="btn" id="bS" onclick="guardarS()">Guardar Sociograma</button>
+        <button class="btn sec" onclick="verSociograma($('sCurso').value,'sRes')">📊 Ver resultados del curso</button>
+      </div>
+      <div id="sRes" class="oculto"></div>
+    </section>
+
+    <!-- PANEL -->
+    <section id="vPanel" class="oculto">
+      <div class="card">
+        <div class="grid2" style="align-items:end">
+          <div><h2 id="pTit">Panel</h2><p class="sub" id="pSub" style="margin:0"></p></div>
+          <div><label for="pSem">Semestre</label><select id="pSem" onchange="cargarPanel()"></select></div>
+        </div>
+      </div>
+      <div id="pResumen"></div>
+      <div id="pDetalle" class="oculto"></div>
+    </section>
+  </div>
+</main>
+
+<div id="cargando"><div class="spin"></div><div id="cargandoT">Cargando…</div></div>
+
+<script>
+/* Conexión con Apps Script desde una página externa (sin script.google.com: evita el error de varias cuentas de Google). */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbz1LJb9DoohADAhliaJs2xqYfSPvEscMEbq9WyO7aUrSADmPLds1bKbuwBgFPNIrSntlw/exec';
+  function llamar(fn, args, ok, mal) {
+    fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('El servidor respondió ' + r.status); return r.json(); })
+      .then(function (r) { if (r.ok) { if (ok) ok(r.data); } else if (mal) mal(new Error(r.error)); })
+      .catch(function (e) {
+        var m = String((e && e.message) || e);
+        if (mal) mal(new Error(/Failed to fetch|NetworkError|Load failed|JSON/i.test(m) ? 'Sin conexión con el servidor. Revisa internet e inténtalo de nuevo.' : m));
+      });
+  }
+  function runner(ok, mal) {
+    return new Proxy({}, { get: function (_, p) {
+      if (p === 'withSuccessHandler') return function (f) { return runner(f, mal); };
+      if (p === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      if (p === 'withUserObject') return function () { return runner(ok, mal); };
+      return function () { llamar(p, Array.prototype.slice.call(arguments), ok, mal); };
+    } });
+  }
+  window.google = { script: {
+    get run() { return runner(null, null); },
+    url: { getLocation: function (cb) { var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); setTimeout(function () { cb({ parameter: q, hash: location.hash.slice(1) }); }, 0); } },
+    host: { close: function () {} }
+  } };
+})();
+</script>
+<script>
+var D=null,TOKEN='',estadoSel='',socio={},idAgendaActual='',PANEL=null;
+
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cargando(on,t){$('cargando').style.display=on?'flex':'none';$('cargandoT').textContent=t||'Cargando…';}
+function aviso(tipo,txt,det,extra){var m=$('msg');m.className=tipo;m.innerHTML=esc(txt)+(det?'<small>'+esc(det)+'</small>':'')+(extra||'');window.scrollTo({top:0,behavior:'smooth'});}
+function opts(l,ph){return (ph!==null?'<option value="">'+esc(ph)+'</option>':'')+l.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('');}
+function mem(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return '';}}
+function pct(x){return x==null||x===''?'—':Math.round(x*100)+'%';}
+/** Llama al servidor: llamar('fn',[args],ok,texto). Agrega el token como primer argumento. */
+function llamar(fn,args,ok,texto,sinToken){
+  cargando(true,texto);
+  var r=google.script.run.withSuccessHandler(function(x){cargando(false);ok(x);})
+    .withFailureHandler(function(e){cargando(false);
+      var m=String(e&&e.message||e);
+      if(m.indexOf('SESION:')!==-1){salir(true);aviso('err',m.replace(/^.*SESION:\s*/,''));return;}
+      aviso('err','No se pudo completar.',m.replace(/^Error:\s*/,''));});
+  r[fn].apply(r,sinToken?args:[TOKEN].concat(args||[]));
+}
+
+// ───────── Ingreso
+function arrancar(){
+  TOKEN=ses('tokenMentoring')||mem('tokenMentoring');
+  try{google.script.run.withSuccessHandler(ponerPortal).infoPortal();}catch(e){}
+  leerPase(function(pase){
+    if(!pase){if(TOKEN)iniciar();else mostrarLogin();return;}
+    cargando(true,'Ingresando…');
+    google.script.run.withSuccessHandler(function(r){cargando(false);TOKEN=r.token;mem('tokenMentoring',null);ses('tokenMentoring',TOKEN);iniciar();})
+      .withFailureHandler(function(e){cargando(false);var m=String(e&&e.message||e).replace(/^Error:\s*/,'');
+        if(TOKEN)iniciar();else{mostrarLogin();aviso('err',m);}})
+      .iniciarSesionPase(pase);
+  });
+}
+function leerPase(cb){try{google.script.url.getLocation(function(l){cb((l&&l.parameter&&l.parameter.pase)||'');});}catch(e){cb('');}}
+var PORTAL='';
+function ponerPortal(url){if(!url)return;PORTAL=url;$('bInicio').href=url;$('bInicio').classList.remove('oculto');$('aPortal').href=url;$('lPortal').classList.remove('oculto');}
+function mostrarLogin(){$('vLogin').classList.remove('oculto');$('app').classList.add('oculto');$('usr').classList.add('oculto');$('bSalir').classList.add('oculto');setTimeout(function(){$('codigo').focus();},50);}
+function ingresar(){
+  var c=$('codigo').value.replace(/\D/g,'');
+  if(c.length!==6)return aviso('err','El código tiene 6 dígitos.');
+  llamar('iniciarSesion',[c],function(r){TOKEN=r.token;mem('tokenMentoring',TOKEN);$('codigo').value='';$('msg').className='';iniciar();},'Ingresando…',true);
+}
+/** Salir: cierra Mentoring y, si se entró desde la Plataforma, vuelve a ella cerrando también su sesión. */
+function salir(silencioso){
+  if(TOKEN&&!silencioso){try{google.script.run.cerrarSesion(TOKEN);}catch(e){}}
+  TOKEN='';mem('tokenMentoring',null);ses('tokenMentoring',null);D=null;
+  if(!silencioso&&PORTAL){window.open(PORTAL+(PORTAL.indexOf('?')===-1?'?':'&')+'salir=1','_top');return;}
+  mostrarLogin();
+}
+function ses(k,v){try{if(v===undefined)return sessionStorage.getItem(k)||'';if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){return '';}}
+
+function iniciar(){
+  llamar('obtenerDatosIniciales',[],function(d){
+    D=d;ponerPortal(d.portalUrl);
+    $('vLogin').classList.add('oculto');$('app').classList.remove('oculto');
+    $('usr').classList.remove('oculto');$('bSalir').classList.remove('oculto');
+    $('uNom').textContent=d.usuario.nombre;$('uRol').textContent=d.usuario.rol+(d.esAdmin?' · todos los cursos':' · '+d.cursos.join(', '));
+    $('tPt').textContent=d.esAdmin?'Panel':'Mis cursos';
+    ['a','m','s'].forEach(function(p){$(p+'Curso').innerHTML=opts(d.cursos,'Curso…');llenarEst(p);});
+    $('mEstr').innerHTML=opts(d.estrategias.filter(function(x){return x!=='No aplica';}),'Estrategia…');
+    $('tiposAlerta').innerHTML=d.tiposAlerta.map(function(t){return '<label class="check"><input type="checkbox" value="'+esc(t)+'" onchange="this.parentNode.classList.toggle(\'on\',this.checked)"><span>'+esc(t)+'</span></label>';}).join('');
+    $('pSem').innerHTML=opts(d.semestres,null);if(d.semestreActual)$('pSem').value=d.semestreActual;
+    pintarAgenda(d.agenda);
+    var f=new Date();f.setDate(f.getDate()+1);f.setHours(9,0,0,0);$('aFecha').value=fechaInput(f);
+    PANEL=null;ver('mentoring');
+  },'Cargando…');
+}
+function fechaInput(d){function z(n){return ('0'+n).slice(-2);}return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes());}
+
+function ver(v){
+  ['agenda','mentoring','socio','panel'].forEach(function(x){$('v'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('oculto',x!==v);});
+  $('tA').classList.toggle('on',v==='agenda');$('tM').classList.toggle('on',v==='mentoring');$('tS').classList.toggle('on',v==='socio');$('tP').classList.toggle('on',v==='panel');
+  $('msg').className='';
+  if(v==='panel'&&!PANEL)cargarPanel();
+}
+function estDe(c,todos){return D.estudiantes.filter(function(e){return e.curso===c&&(todos||e.mio);});}
+function est(id){return D.estudiantes.find(function(e){return e.id===id;});}
+function llenarEst(p){
+  var c=$(p+'Curso').value,s=$(p+'Est');
+  if(!c){s.innerHTML='<option value="">Primero elige el curso</option>';s.disabled=true;}
+  else{var l=estDe(c,p==='s');s.innerHTML='<option value="">'+(p==='s'?'Estudiante':'Mis estudiantes')+' ('+l.length+')…</option>'+l.map(function(e){return '<option value="'+esc(e.id)+'">'+esc(e.nombre)+'</option>';}).join('');s.disabled=false;}
+  if(p==='m'){idAgendaActual='';$('mOrigen').textContent='El formulario se adapta al ciclo del estudiante.';pintarCiclo();}
+  if(p==='s'){socio={};pintarComp();}
+  if(p==='a')infoContacto();
+}
+
+// ───────── Agenda
+function infoContacto(){
+  var e=est($('aEst').value);
+  if(!e){$('aInfo').textContent='';return;}
+  $('aInfo').textContent=e.tieneCorreoApoderado?'✉️ Después del Mentoring, el informe se enviará al correo del apoderado.':'⚠️ Sin correo del apoderado: el informe del Mentoring no podrá enviarse.';
+}
+function agendar(){
+  var d={idEstudiante:$('aEst').value,fechaHora:$('aFecha').value,avisarEstudiante:false};
+  if(!d.idEstudiante)return aviso('err','Elige el curso y el estudiante.');
+  if(!d.fechaHora)return aviso('err','Indica la fecha y hora.');
+  $('bA').disabled=true;
+  llamar('agendarMentoring',[d],function(r){$('bA').disabled=false;
+    aviso('ok','✅ '+r.mensaje,'Evento en Google Calendar: '+r.evento);
+    pintarAgenda(r.agenda);PANEL=null;},'Agendando…');
+  setTimeout(function(){$('bA').disabled=false;},15000);
+}
+function pintarAgenda(l){
+  $('lista').innerHTML=l&&l.length?l.map(function(a){
+    return '<div class="ag"><div><div class="n">'+esc(a.nombre)+' · '+esc(a.curso)+'</div><div class="m">'+esc(a.cuando)+' · '+esc(a.mentor)+'</div></div>'+
+      '<div class="acc"><button class="go" onclick="iniciarDesdeAgenda(\''+esc(a.id)+'\',\''+esc(a.idEstudiante)+'\')">Iniciar</button>'+
+      '<button onclick="cancelar(\''+esc(a.id)+'\')">Cancelar</button></div></div>';}).join(''):'<div class="vacio">No hay sesiones agendadas.</div>';
+}
+function cancelar(id){llamar('cancelarAgenda',[id],function(r){aviso('ok',r.mensaje);pintarAgenda(r.agenda);PANEL=null;},'Cancelando…');}
+function iniciarDesdeAgenda(idA,idE){
+  var e=est(idE);if(!e)return aviso('err','El estudiante ya no está en tu lista.');
+  ver('mentoring');$('mCurso').value=e.curso;llenarEst('m');$('mEst').value=idE;
+  idAgendaActual=idA;$('mOrigen').textContent='Sesión agendada '+idA+': al guardar quedará como realizada.';pintarCiclo();
+}
+
+// ───────── Mentoring
+function cicloDe(e){return e?D.matriz.find(function(c){return c.ciclo===e.ciclo;}):null;}
+function pintarCiclo(){
+  var e=est($('mEst').value),c=cicloDe(e);
+  if(!e){$('mCiclo').innerHTML='';$('mForm').classList.add('oculto');return;}
+  if(!c){$('mCiclo').innerHTML='<div class="ciclo">El curso '+esc(e.curso)+' no está en la hoja Matriz_Ciclos.</div>';$('mForm').classList.add('oculto');return;}
+  $('mCiclo').innerHTML='<div class="ciclo"><b class="tt">'+esc(c.ciclo)+' · '+esc(c.objetivo)+'</b><p><b>Etapa:</b> '+esc(c.etapa)+'</p><p><b>PASOS:</b> '+esc(c.enfoque)+'</p><p><b>Foco con la familia:</b> '+esc(c.foco)+'</p>'+
+    (e.tieneCorreoApoderado?'':'<p style="color:#b91c1c"><b>Sin correo del apoderado:</b> el informe no se enviará.</p>')+'</div>';
+  estadoSel='';pintarEstados();
+  $('mChecklist').innerHTML=c.checklist.map(function(i){return '<label class="check"><input type="checkbox" value="'+esc(i)+'" onchange="this.parentNode.classList.toggle(\'on\',this.checked)"><span>'+esc(i)+'</span></label>';}).join('');
+  $('mVirtud').innerHTML=opts(c.virtudes,'Virtud…');
+  $('mEstrWrap').classList.toggle('oculto',!c.usaEstrategias);$('mEstr').value='';
+  $('mObs').value='';$('mAcu').value='';$('mAlerta').checked=false;toggleAlerta();$('mForm').classList.remove('oculto');
+}
+function pintarEstados(){$('mEstados').innerHTML=D.estados.map(function(s){return '<button type="button" class="estado'+(s===estadoSel?' on':'')+'" data-v="'+esc(s)+'" onclick="estadoSel=this.getAttribute(\'data-v\');pintarEstados()">'+esc(s)+'</button>';}).join('');}
+function toggleAlerta(){var on=$('mAlerta').checked;$('swWrap').classList.toggle('on',on);$('tiposAlerta').classList.toggle('oculto',!on);
+  if(!on)Array.prototype.forEach.call($('tiposAlerta').querySelectorAll('input'),function(i){i.checked=false;i.parentNode.classList.remove('on');});}
+function marcados(c){return Array.prototype.map.call($(c).querySelectorAll('input:checked'),function(i){return i.value;});}
+function guardarM(){
+  var e=est($('mEst').value),c=cicloDe(e);
+  var d={idEstudiante:$('mEst').value,estadoEmocional:estadoSel,virtud:$('mVirtud').value,estrategia:c&&c.usaEstrategias?$('mEstr').value:'No aplica',
+    habitosLogrados:marcados('mChecklist'),acuerdos:$('mAcu').value.trim(),observaciones:$('mObs').value.trim(),alerta:$('mAlerta').checked,tiposAlerta:marcados('tiposAlerta'),idAgenda:idAgendaActual};
+  if(!d.idEstudiante)return aviso('err','Elige el curso y el estudiante.');
+  if(!d.estadoEmocional)return aviso('err','Marca el estado emocional inicial.');
+  if(!d.virtud)return aviso('err','Elige la virtud PASOS trabajada.');
+  if(c.usaEstrategias&&!d.estrategia)return aviso('err','Elige la estrategia de estudio.');
+  if(d.acuerdos.length<5){$('mAcu').focus();return aviso('err','Escribe el compromiso para la próxima sesión.');}
+  if(d.alerta&&!d.tiposAlerta.length)return aviso('err','Marca el tipo de alerta.');
+  $('bM').disabled=true;
+  llamar('guardarMentoring',[d],function(r){$('bM').disabled=false;
+    aviso('ok','✅ '+r.mensaje,'Informe a la familia por correo: '+r.correoFamilia+(d.alerta?' · Alerta a Convivencia: '+r.correoConvivencia:''));
+    pintarAgenda(r.agenda);PANEL=null;idAgendaActual='';$('mEst').value='';pintarCiclo();},'Guardando y enviando informe…');
+  setTimeout(function(){$('bM').disabled=false;},20000);
+}
+
+// ───────── Sociograma
+function pintarComp(){
+  var c=$('sComp'),yo=$('sEst').value;
+  if(!yo){c.className='vacio';c.innerHTML='Elige un estudiante.';return;}
+  var l=estDe($('sCurso').value,true).filter(function(e){return e.id!==yo;});delete socio[yo];c.className='';
+  c.innerHTML=l.length?l.map(function(e){var v=socio[e.id]||'';return '<div class="comp"><span class="n">'+esc(e.nombre)+'</span><span class="tog">'+
+    '<button type="button" class="pos'+(v==='pos'?' on':'')+'" onclick="marcar(\''+esc(e.id)+'\',\'pos\')">✅ Elige</button>'+
+    '<button type="button" class="neg'+(v==='neg'?' on':'')+'" onclick="marcar(\''+esc(e.id)+'\',\'neg\')">✖️ Rechaza</button></span></div>';}).join(''):'<div class="vacio">No hay otros estudiantes en este curso.</div>';
+}
+function marcar(id,t){if(socio[id]===t)delete socio[id];else socio[id]=t;pintarComp();}
+function guardarS(){
+  var pos=[],neg=[];Object.keys(socio).forEach(function(k){(socio[k]==='pos'?pos:neg).push(k);});
+  var d={idEstudiante:$('sEst').value,positivas:pos,rechazos:neg,observacion:$('sObs').value.trim()};
+  if(!d.idEstudiante)return aviso('err','Elige el curso y el estudiante.');
+  if(!pos.length&&!neg.length)return aviso('err','Marca al menos una elección o un rechazo.');
+  llamar('guardarSociograma',[d],function(r){aviso('ok','✅ '+r.mensaje,'Elecciones: '+pos.length+' · Rechazos: '+neg.length);socio={};$('sEst').value='';$('sObs').value='';pintarComp();},'Guardando…');
+}
+
+// ───────── Panel
+function barra(x){return '<div class="barra"><i style="width:'+Math.min(100,Math.round((x||0)*100))+'%"></i></div>';}
+function cargarPanel(){
+  llamar('obtenerPanel',[$('pSem').value],function(p){PANEL=p;pintarPanel();},'Calculando avance…');
+}
+function pintarPanel(){
+  var p=PANEL;$('pDetalle').classList.add('oculto');$('pResumen').classList.remove('oculto');
+  $('pTit').textContent=p.esAdmin?'Panel del administrador':'Mis cursos';
+  $('pSub').textContent='Semestre '+p.semestre+' · del '+p.desde+' al '+p.hasta;
+  var t=p.total,h='';
+  h+='<div class="card"><div class="kpis">'+
+    '<div class="kpi"><b>'+t.sesiones+'</b><span>Mentoring realizados</span></div>'+
+    '<div class="kpi"><b>'+pct(t.pctAvance)+'</b><span>Avance de la meta ('+t.metaTotal+' sesiones)</span></div>'+
+    '<div class="kpi"><b>'+t.cumplen+' / '+t.estudiantes+'</b><span>Estudiantes que cumplen la meta</span></div>'+
+    '<div class="kpi"><b>'+t.alertas+'</b><span>Alertas a Convivencia</span></div></div></div>';
+  h+='<div class="card"><h3>Avance por curso <span class="hint">· toca un curso para ver cada estudiante y sus Mentoring</span></h3><div class="scroll"><table class="tabla"><tr>'+
+    '<th>Curso</th><th>Mentor</th><th>Realizadas / meta</th><th>Avance</th><th>Cumplen</th><th>🟢 🟡 🔴</th><th>Alertas</th><th>Hábitos</th></tr>'+
+    p.cursos.map(function(c){return '<tr class="click" onclick="verCurso(\''+esc(c.curso)+'\')"><td><b>'+esc(c.curso)+'</b><br><span class="hint">'+esc(c.ciclo)+'</span></td>'+
+      '<td>'+esc(c.mentores.join(', ')||'—')+'</td><td>'+c.sesiones+' / '+c.metaTotal+'<br><span class="hint">meta '+c.meta+' por estudiante</span></td>'+
+      '<td>'+barra(c.pctAvance)+'<span class="hint">'+pct(c.pctAvance)+'</span></td><td>'+c.cumplen+' / '+c.estudiantes+'</td>'+
+      '<td>'+c.verde+' · '+c.amarillo+' · '+c.rojo+'</td><td>'+(c.alertas?'<b style="color:#b91c1c">'+c.alertas+'</b>':'0')+'</td><td>'+pct(c.pctHabitos)+'</td></tr>';}).join('')+
+    '</table></div></div>';
+  h+='<div class="card"><h3>'+(p.esAdmin?'Avance por mentor':'Mi meta del semestre')+'</h3><div class="scroll"><table class="tabla"><tr><th>Mentor</th><th>Cursos</th><th>Meta</th><th>Realizadas</th><th>Avance</th><th>Estudiantes que cumplen</th></tr>'+
+    p.mentores.map(function(m){return '<tr><td><b>'+esc(m.mentor)+'</b><br><span class="hint">'+esc(m.rol)+'</span></td><td>'+esc(m.cursos.join(', ')||'—')+'</td>'+
+      '<td>'+m.meta+' por estudiante<br><span class="hint">'+m.metaTotal+' en total</span></td><td>'+m.realizadas+'</td><td>'+barra(m.pctAvance)+'<span class="hint">'+pct(m.pctAvance)+'</span></td><td>'+m.cumplen+' / '+m.estudiantes+'</td></tr>';}).join('')+
+    '</table></div></div>';
+  if(p.esAdmin){
+    h+='<div class="card"><h3>Asignar meta de Mentoring</h3><p class="sub">Cantidad de Mentoring que cada mentor debe realizar a cada estudiante de sus cursos durante el semestre.</p>'+
+      '<div class="grid3"><div><label for="gMentor">Mentor</label><select id="gMentor"><option value="__TODOS__">Todos los mentores</option>'+opts(D.mentores,null)+'</select></div>'+
+      '<div><label for="gMeta">Meta por estudiante</label><input type="number" id="gMeta" min="1" max="20" value="2"></div>'+
+      '<div><button class="btn" style="margin-top:0" onclick="asignarMeta()">Asignar</button></div></div>'+
+      '<p class="hint">Se aplica al semestre '+esc(p.semestre)+'. Los cursos de cada mentor se definen en la hoja Mentores.</p></div>';
+  }
+  $('pResumen').innerHTML=h;
+}
+function asignarMeta(){
+  var d={semestre:PANEL.semestre,mentor:$('gMentor').value,meta:$('gMeta').value};
+  llamar('asignarMeta',[d],function(r){aviso('ok','✅ '+r.mensaje);cargarPanel();},'Guardando meta…');
+}
+function verCurso(curso){
+  llamar('obtenerDetalleCurso',[PANEL.semestre,curso],function(d){
+    var h='<div class="card"><div class="grid2" style="align-items:center"><div><h2>'+esc(d.curso)+'</h2><p class="sub" style="margin:0">Semestre '+esc(d.semestre)+' · meta '+d.meta+' Mentoring por estudiante</p></div>'+
+      '<div><button class="btn sec" onclick="pintarPanel()">← Volver al panel</button><button class="btn sec" onclick="verSociograma(\''+esc(d.curso)+'\',\'pDetalle\')">🤝 Ver sociograma del curso</button><button class="btn sec" onclick="enviarInforme(\''+esc(d.curso)+'\')">✉️ Enviar informe del curso a mi correo</button></div></div></div><div class="card">';
+    h+=d.estudiantes.length?d.estudiantes.map(function(e){
+      return '<details class="est"><summary><span><b>'+esc(e.nombre)+'</b><br><span class="hint">'+(e.mentor?'Mentor: '+esc(e.mentor)+' · ':'')+(e.ultimoEstado?esc(e.ultimoEstado)+' · ':'')+(e.proxima?'Próxima: '+esc(e.proxima):'Sin sesión agendada')+'</span></span>'+
+        '<span class="pill '+(e.cumple?'ok':'no')+'">'+e.realizadas+' / '+e.meta+'</span></summary><div class="cuerpo">'+
+        (e.sesiones.length?e.sesiones.map(function(s){
+          return '<div class="ses"><b>'+esc(s.fecha)+' · '+esc(s.mentor)+'</b> · '+esc(s.estado)+(s.alerta?' · <span class="al">Alerta: '+esc(s.alerta)+'</span>':'')+
+            '<br><b>Virtud:</b> '+esc(s.virtud)+(s.estrategia&&s.estrategia!=='No aplica'?' · <b>Estrategia:</b> '+esc(s.estrategia):'')+' · <b>Hábitos:</b> '+esc(s.pct)+
+            (s.logrados.length?'<br><b>Logrado:</b> '+esc(s.logrados.join('; ')):'')+(s.reforzar.length?'<br><b>A reforzar:</b> '+esc(s.reforzar.join('; ')):'')+
+            '<br><b>Compromiso:</b> '+esc(s.acuerdos)+(s.observaciones?'<br><b>Observaciones:</b> '+esc(s.observaciones):'')+'</div>';}).join(''):'<div class="vacio">Sin Mentoring este semestre.</div>')+
+        '<button class="btn sec" style="margin-top:8px" onclick="informeAnual(\''+esc(e.id)+'\',\''+esc(e.nombre).replace(/'/g,'')+'\')">📄 Informe anual '+anioPanel()+' y trayectoria (Google Docs + PDF)</button>'+
+        '</div></details>';}).join(''):'<div class="vacio">No hay estudiantes en este curso.</div>';
+    h+='</div>';
+    $('pResumen').classList.add('oculto');$('pDetalle').innerHTML=h;$('pDetalle').classList.remove('oculto');window.scrollTo({top:0});
+  },'Cargando curso…');
+}
+// ───────── Resultados del sociograma y trayectoria
+var COL_ROL={Popular:'#16a34a',Controvertido:'#d97706',Rechazado:'#dc2626',Ignorado:'#64748b',Aislado:'#7c3aed',Promedio:'#0ea5e9'};
+var SOCIO=null;
+function verSociograma(curso,destino){
+  if(!curso)return aviso('err','Elige un curso.');
+  llamar('obtenerSociograma',[curso],function(s){SOCIO={s:s,destino:destino,rech:true};pintarSociograma();},'Calculando sociograma…');
+}
+function pintarSociograma(){
+  var s=SOCIO.s,el=$(SOCIO.destino),volver=SOCIO.destino==='pDetalle'?'<button class="btn sec" onclick="pintarPanel()">← Volver al panel</button>':'';
+  if(s.vacio){el.innerHTML='<div class="card"><h2>Sociograma · '+esc(s.curso)+'</h2><div class="vacio">Este curso aún no tiene respuestas de sociograma.</div>'+volver+'</div>';return mostrarDestino();}
+  var cuenta={};s.nodos.forEach(function(n){cuenta[n.rol]=(cuenta[n.rol]||0)+1;});
+  var h='<div class="card"><div class="grid2" style="align-items:center"><div><h2>Sociograma · '+esc(s.curso)+'</h2><p class="sub" style="margin:0">Aplicado '+esc(s.aplicado)+' · respondieron '+s.respondieron+' de '+s.total+' · '+s.mutuas+' elecciones mutuas</p></div><div>'+volver+'</div></div>'+
+    '<div class="kpis" style="margin-top:12px">'+['Popular','Controvertido','Rechazado','Ignorado','Aislado'].map(function(r){return '<div class="kpi"><b style="color:'+COL_ROL[r]+'">'+(cuenta[r]||0)+'</b><span>'+r+(r==='Popular'?'es':r==='Controvertido'?'s':r==='Rechazado'?'s':r==='Ignorado'?'s':'s')+'</span></div>';}).join('')+'</div></div>';
+  h+='<div class="card"><h3>Red del curso <span class="hint">· al centro, quienes más eligen sus compañeros</span></h3>'+
+    '<label class="hint" style="display:flex;gap:8px;align-items:center;margin:0 0 6px"><input type="checkbox" '+(SOCIO.rech?'checked':'')+' onchange="SOCIO.rech=this.checked;pintarSociograma()" style="width:20px;height:20px"> Mostrar rechazos</label>'+
+    svgSociograma(s,SOCIO.rech)+
+    '<div class="leyenda">'+Object.keys(COL_ROL).map(function(r){return '<span><i style="background:'+COL_ROL[r]+'"></i>'+r+'</span>';}).join('')+
+    '<span><i class="ln"></i>Elige</span><span><i class="ln mu"></i>Elección mutua</span><span><i class="ln re"></i>Rechaza</span></div></div>';
+  h+='<div class="card"><h3>Detalle por estudiante</h3><div class="scroll"><table class="tabla"><tr><th>Estudiante</th><th>Elegido/a</th><th>Rechazado/a</th><th>Rol</th><th>Mentor</th></tr>'+
+    s.nodos.map(function(n){return '<tr><td><b>'+esc(n.nombre)+'</b>'+(n.respondio?'':'<br><span class="hint">no respondió</span>')+'</td><td>'+n.e+'</td><td>'+n.r+'</td><td><span class="pill" style="background:'+COL_ROL[n.rol]+'22;color:'+COL_ROL[n.rol]+'">'+esc(n.rol)+'</span></td><td>'+esc(n.mentor||'—')+'</td></tr>';}).join('')+
+    '</table></div><p class="hint" style="margin-top:10px">Roles relativos al curso (promedio de elecciones '+s.promedioElecciones+'). Es una fotografía del momento, no una etiqueta: se usa para orientar el acompañamiento y la convivencia. Información reservada.</p></div>';
+  el.innerHTML=h;mostrarDestino();
+}
+function mostrarDestino(){if(SOCIO.destino==='pDetalle'){$('pResumen').classList.add('oculto');$('pDetalle').classList.remove('oculto');window.scrollTo({top:0});}else{$('sRes').classList.remove('oculto');$('sRes').scrollIntoView({behavior:'smooth'});}}
+function svgSociograma(s,conRech){
+  var W=680,C=W/2,n=s.nodos.length,maxE=Math.max.apply(null,s.nodos.map(function(x){return x.e;}).concat([1])),pos={};
+  var orden=s.nodos.slice().sort(function(a,b){return a.nombre.localeCompare(b.nombre,'es');});
+  orden.forEach(function(x,i){var ang=-Math.PI/2+2*Math.PI*i/n,rad=255-(x.e/maxE)*175;pos[x.id]={x:C+rad*Math.cos(ang),y:C+rad*Math.sin(ang),r:9+Math.min(x.e,12)*1.6,ang:ang,n:x};});
+  var g='<svg viewBox="0 0 '+W+' '+W+'" class="socio" role="img" aria-label="Sociograma del curso"><defs>'+
+    '<marker id="fe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0f766e"/></marker>'+
+    '<marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#dc2626"/></marker></defs>'+
+    '<circle cx="'+C+'" cy="'+C+'" r="80" fill="#f0fdfa"/><circle cx="'+C+'" cy="'+C+'" r="168" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/><circle cx="'+C+'" cy="'+C+'" r="255" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>';
+  s.aristas.forEach(function(a){
+    if(a.tipo==='rechaza'&&!conRech)return;var p=pos[a.de],q=pos[a.a];if(!p||!q)return;
+    var dx=q.x-p.x,dy=q.y-p.y,d=Math.sqrt(dx*dx+dy*dy)||1,ux=dx/d,uy=dy/d;
+    var x1=p.x+ux*p.r,y1=p.y+uy*p.r,x2=q.x-ux*(q.r+2),y2=q.y-uy*(q.r+2);
+    g+=a.tipo==='rechaza'?'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75" marker-end="url(#fr)"/>':
+      '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#0f766e" stroke-width="'+(a.mutua?2.8:1.2)+'" opacity="'+(a.mutua?.9:.45)+'" marker-end="url(#fe)"/>';
+  });
+  orden.forEach(function(x){var p=pos[x.id],lx=C+(Math.sqrt((p.x-C)*(p.x-C)+(p.y-C)*(p.y-C))+p.r+8)*Math.cos(p.ang),ly=C+(Math.sqrt((p.x-C)*(p.x-C)+(p.y-C)*(p.y-C))+p.r+8)*Math.sin(p.ang);
+    var anc=Math.cos(p.ang)>0.3?'start':Math.cos(p.ang)<-0.3?'end':'middle';
+    g+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="'+COL_ROL[x.rol]+'" stroke="#fff" stroke-width="2"><title>'+esc(x.nombre)+' · elegido/a '+x.e+' · rechazado/a '+x.r+' · '+x.rol+'</title></circle>'+
+      '<text x="'+p.x+'" y="'+(p.y+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">'+x.e+'</text>'+
+      '<text x="'+lx+'" y="'+(ly+4)+'" text-anchor="'+anc+'" font-size="12" fill="#0f172a">'+esc(x.corto)+'</text>';});
+  return g+'</svg>';
+}
+function anioPanel(){return PANEL&&PANEL.semestre?Number(String(PANEL.semestre).slice(0,4)):new Date().getFullYear();}
+function informeAnual(id,nombre){
+  var a=anioPanel();
+  llamar('generarInformeAnual',[id,a],function(r){
+    aviso('ok','✅ '+r.mensaje,r.sesiones+' sesiones en '+r.anio+'. Revísalo y entrégalo a la familia.',
+      '<div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn sec" style="margin:0;width:auto;padding:0 16px" href="'+esc(r.doc)+'" target="_blank" rel="noopener">📄 Abrir en Google Docs</a><a class="btn sec" style="margin:0;width:auto;padding:0 16px" href="'+esc(r.pdf)+'" target="_blank" rel="noopener">⬇️ PDF</a></div>');
+  },'Generando informe anual de '+nombre+'…');
+}
+function enviarInforme(curso){llamar('enviarInformeCurso',[PANEL.semestre,curso],function(r){aviso(r.ok?'ok':'err',r.mensaje);},'Enviando informe…');}
+
+arrancar();
+</script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Convivencia Escolar · Colegio Pedregales</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#111827;--mut:#6b7280;--line:#e5e7eb;--pri:#1d4ed8;--pri2:#1e40af;
+--cri:#b91c1c;--alt:#c2410c;--med:#a16207;--baj:#15803d;--gris:#6b7280;--r:12px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:#0f172a;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+header .t{font-weight:700;font-size:16px;line-height:1.2}
+header .s{font-size:12px;color:#cbd5e1}
+header .sp{flex:1}
+header a.inicio{background:#1e293b;border:1px solid #475569;color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:13px;text-decoration:none}
+header button{background:transparent;border:1px solid #475569;color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:14px 16px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:200px;background:none;border:0;padding:9px 4px 8px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .i{font-size:20px;line-height:1}
+nav button.on{color:var(--pri);font-weight:700}
+nav .badge{background:var(--cri);color:#fff;border-radius:9px;font-size:10px;padding:0 5px;margin-left:2px}
+h2{font-size:19px;margin:4px 0 12px}
+h3{font-size:15px;margin:18px 0 8px;color:#374151}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+.hint{font-size:12px;color:var(--mut);font-weight:400}
+input[type=text],input[type=search],input[type=url],input[type=datetime-local],input[type=password],select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #93c5fd;border-color:var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 16px;font-weight:700;background:var(--pri);color:#fff;cursor:pointer}
+.btn:active{background:var(--pri2)}
+.btn.full{width:100%}
+.btn.sec{background:#e5e7eb;color:#111827}
+.btn.peligro{background:#fee2e2;color:var(--cri)}
+.btn.chico{padding:7px 11px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.55}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px}
+.switch input{width:22px;height:22px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chip{white-space:nowrap;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.caso{display:block;width:100%;text-align:left;cursor:pointer;border-left:6px solid var(--gris)}
+.caso .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.caso .nom{font-weight:700}
+.caso .fal{font-size:13px;color:#374151;margin-top:2px}
+.caso .acc{font-size:13px;margin-top:6px;color:#111827}
+.caso .acc b{font-weight:600}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:#f3f4f6;color:#374151;white-space:nowrap}
+.u-cri{border-left-color:var(--cri)!important}.u-alt{border-left-color:var(--alt)!important}.u-med{border-left-color:var(--med)!important}.u-baj{border-left-color:var(--baj)!important}
+.t-cri{color:var(--cri)}.t-alt{color:var(--alt)}.t-med{color:var(--med)}.t-baj{color:var(--baj)}
+.urg{font-weight:700;font-size:13px;white-space:nowrap}
+.alerta{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:9px 12px;font-size:13px;margin:8px 0}
+.alerta.roja{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:10px;padding:9px 12px;font-size:13px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:14px}
+.kv div:nth-child(odd){color:var(--mut)}
+.relato{white-space:pre-wrap;background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.tarea{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.tarea:first-child{border-top:0}
+.tarea .q{flex:1}
+.tarea .q .a{font-weight:600}
+.tarea .q .m{font-size:12px;color:var(--mut)}
+.vacio{text-align:center;color:var(--mut);padding:30px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
+.kpi .n{font-size:26px;font-weight:800}
+.kpi .l{font-size:12px;color:var(--mut)}
+#previa{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;display:none}
+#previa .barra{position:sticky;top:0;background:#0f172a;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+#previa .barra button{background:none;border:0;color:#fff;font-size:22px;padding:0 6px 0 0}
+.hojaActa{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:22px 24px;box-shadow:0 2px 10px rgba(15,23,42,.08);font-family:Arial,sans-serif;font-size:13px;color:#111827}
+.hojaActa .encActa{border-bottom:1px solid #94a3b8;padding-bottom:8px;margin-bottom:12px;color:#1e3a5f}
+.hojaActa .encActa span{font-size:11px;color:#475569}
+.hojaActa .tit{text-align:center;font-weight:700;font-size:16px;color:#1e3a5f}
+.hojaActa .sub{text-align:center;font-size:12px;color:#475569;margin-bottom:6px}
+.hojaActa .sec{font-weight:700;color:#1e3a5f;margin:14px 0 4px;font-size:14px}
+.hojaActa p{margin:4px 0}
+.hojaActa .nota{font-style:italic;font-size:11px;color:#64748b}
+.hojaActa table{width:100%;border-collapse:collapse;margin:4px 0}
+.hojaActa th,.hojaActa td{border:1px solid #cbd5e1;padding:4px 6px;text-align:left;vertical-align:top;font-size:12px}
+.hojaActa table th{background:#f1f5f9;width:34%}
+.hojaActa table.lst th{background:#1e3a5f;color:#fff;width:auto}
+.hojaActa ul{margin:4px 0 4px 18px;padding:0}
+.hojaActa .firmas{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;margin-top:18px;text-align:center;font-size:12px}
+.hojaActa .linea{border-top:1px solid #111827;margin:24px 16px 4px}
+#detalle{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#detalle .barra{position:sticky;top:0;background:#0f172a;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;z-index:2}
+#detalle .barra button{background:none;border:0;color:#fff;font-size:22px;padding:0 6px 0 0}
+#modal{position:fixed;inset:0;z-index:30;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center}
+#modal .hoja{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:90vh;overflow-y:auto}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;display:none;max-width:90%}
+#cargando{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-weight:600}
+.spin{width:36px;height:36px;border:4px solid #c7d2fe;border-top-color:var(--pri);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.login{max-width:380px;margin:40px auto}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 6px 5px 11px;font-size:13px;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe}
+.tag.af{background:#fdf2f8;color:#9d174d;border-color:#fbcfe8}
+.tag button{border:0;background:rgba(0,0,0,.08);border-radius:50%;width:22px;height:22px;line-height:22px;padding:0;cursor:pointer}
+.sn{display:flex;gap:6px;margin-top:4px}
+.sn label{flex:1;margin:0;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:#fff;cursor:pointer}
+.sn input{width:18px;height:18px}
+.preg{font-size:14px;margin-top:12px}
+.paso{font-size:12px;font-weight:700;color:var(--pri);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 -4px}
+.archivo{border:1px dashed #94a3b8;border-radius:10px;padding:10px;margin-top:8px;background:#f8fafc}
+.archivo input{width:100%;margin-top:6px}
+.login .logo{font-size:44px;text-align:center}
+@media(min-width:760px){
+  .lista2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lista2 .card{margin:0}
+  #modal{align-items:center}
+  #modal .hoja{border-radius:16px}
+}
+</style>
+</head>
+<body>
+<header id="cab" style="display:none">
+  <div><div class="t" id="cabT">Convivencia Escolar</div><div class="s" id="cabS"></div></div>
+  <div class="sp"></div>
+  <a id="bInicio" class="inicio" target="_top" style="display:none">⌂ Inicio</a>
+  <button onclick="recargar()" title="Actualizar">↻</button>
+  <button onclick="salir()">Salir</button>
+</header>
+
+<main id="app"><div class="vacio">Cargando…</div></main>
+
+<nav id="nav" style="display:none">
+  <button data-v="reportar" onclick="ir('reportar')"><span class="i">＋</span>Reportar</button>
+  <button data-v="casos" onclick="ir('casos')"><span class="i">📋</span>Casos</button>
+  <button data-v="tareas" onclick="ir('tareas')"><span class="i">✅</span><span>Mis tareas<span id="badgeT"></span></span></button>
+  <button data-v="resumen" onclick="ir('resumen')"><span class="i">📊</span>Resumen</button>
+</nav>
+
+<section id="detalle"></section>
+<div id="modal" onclick="if(event.target===this)cerrarModal()"><div class="hoja" id="modalC"></div></div>
+<div id="toast"></div>
+<div id="cargando"><div class="spin"></div><div id="cargandoT">Cargando…</div></div>
+
+<script>
+/* Conexión con Apps Script desde una página externa (sin script.google.com: evita el error de varias cuentas de Google). */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxslWE0i5bqYw7y43SDyTpz-ZW3Rji07F7E5XeroiUz94H63K586RzGuKKvAKLMgbcG/exec';
+  function llamar(fn, args, ok, mal) {
+    fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('El servidor respondió ' + r.status); return r.json(); })
+      .then(function (r) { if (r.ok) { if (ok) ok(r.data); } else if (mal) mal(new Error(r.error)); })
+      .catch(function (e) {
+        var m = String((e && e.message) || e);
+        if (mal) mal(new Error(/Failed to fetch|NetworkError|Load failed|JSON/i.test(m) ? 'Sin conexión con el servidor. Revisa internet e inténtalo de nuevo.' : m));
+      });
+  }
+  function runner(ok, mal) {
+    return new Proxy({}, { get: function (_, p) {
+      if (p === 'withSuccessHandler') return function (f) { return runner(f, mal); };
+      if (p === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      if (p === 'withUserObject') return function () { return runner(ok, mal); };
+      return function () { llamar(p, Array.prototype.slice.call(arguments), ok, mal); };
+    } });
+  }
+  window.google = { script: {
+    get run() { return runner(null, null); },
+    url: { getLocation: function (cb) { var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); setTimeout(function () { cb({ parameter: q, hash: location.hash.slice(1) }); }, 0); } },
+    host: { close: function () {} }
+  } };
+})();
+</script>
+<script>
+var S = { token: null, usuario: null, datos: null, vista: 'casos', filtro: 'abiertos', busca: '', sel: [], hv: 'NO' };
+try { S.token = sessionStorage.getItem('conv_token') || localStorage.getItem('conv_token'); } catch (e) {}
+
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (ok, mal) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
+      var m = (e && e.message) || String(e);
+      if (m.indexOf('SESION') !== -1) { guardarToken(null); pantallaLogin('Tu sesión expiró. Ingresa tu código.'); }
+      mal(new Error(m.replace(/^Error:\s*/, '').replace('SESION: ', '')));
+    });
+    r[fn].apply(r, args);
+  });
+}
+// temporal = ingreso desde la Plataforma: la sesión vive solo mientras la pestaña esté abierta
+function guardarToken(t, temporal) {
+  S.token = t;
+  try {
+    sessionStorage.removeItem('conv_token'); localStorage.removeItem('conv_token');
+    if (t) (temporal ? sessionStorage : localStorage).setItem('conv_token', t);
+  } catch (e) {}
+}
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function cargando(on, txt) { $('cargando').style.display = on ? 'flex' : 'none'; $('cargandoT').textContent = txt || 'Cargando…'; }
+function toast(m) { var t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.display = 'none'; }, 3500); }
+function clsU(u) { u = u || ''; return u.indexOf('Crítica') !== -1 ? 'cri' : u.indexOf('Alta') !== -1 ? 'alt' : u.indexOf('Media') !== -1 ? 'med' : u.indexOf('Baja') !== -1 ? 'baj' : ''; }
+var ORDEN_U = { 'cri': 1, 'alt': 2, 'med': 3, 'baj': 4, '': 5 };
+
+// ───────── Inicio y acceso
+function iniciar() {
+  leerPase(function (pase) {
+    if (!pase) { inicioNormal(); return; }
+    api('api_pase', pase).then(function (r) {
+      guardarToken(r.token, true); S.usuario = r.usuario; ponerPortal(r.portalUrl);
+      $('cabT').textContent = 'Convivencia · ' + r.colegio; recargar(true);
+    }).catch(function (e) { inicioNormal(e.message); });
+  });
+}
+function leerPase(cb) {
+  try { google.script.url.getLocation(function (l) { cb((l && l.parameter && l.parameter.pase) || ''); }); } catch (e) { cb(''); }
+}
+function ponerPortal(url) {
+  S.portal = url || ''; var b = $('bInicio');
+  if (b) { if (S.portal) { b.href = S.portal; b.style.display = ''; } else b.style.display = 'none'; }
+}
+function inicioNormal(msgPase) {
+  api('api_inicio', S.token).then(function (r) {
+    $('cabT').textContent = 'Convivencia · ' + r.colegio; ponerPortal(r.portalUrl);
+    if (r.usuario) { S.usuario = r.usuario; recargar(true); }
+    else pantallaLogin(msgPase);
+  }).catch(function (e) { $('app').innerHTML = '<div class="alerta roja">' + esc(e.message) + '</div>'; });
+}
+function pantallaLogin(msg) {
+  $('cab').style.display = 'none'; $('nav').style.display = 'none';
+  $('app').innerHTML = '<div class="login"><div class="logo">⚖️</div><h2 style="text-align:center">Convivencia Escolar</h2>' +
+    (msg ? '<div class="alerta">' + esc(msg) + '</div>' : '') +
+    '<div class="card"><label for="cod">Código de acceso <span class="hint">(6 dígitos, te lo entrega Convivencia)</span></label>' +
+    '<input id="cod" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••">' +
+    '<div style="height:12px"></div><button class="btn full" id="bIn" onclick="entrar()">Entrar</button>' +
+    '<p class="hint" style="margin-top:10px">La sesión queda guardada en este dispositivo por 30 días.</p></div>' +
+    (S.portal ? '<p style="text-align:center;margin-top:14px"><a href="' + esc(S.portal) + '" target="_top">← Entrar desde la Plataforma Pedregales</a></p>' : '') + '</div>';
+  setTimeout(function () { var c = $('cod'); if (c) { c.focus(); c.onkeydown = function (e) { if (e.key === 'Enter') entrar(); }; } }, 50);
+}
+function entrar() {
+  var c = $('cod').value.trim();
+  if (c.length < 6) { toast('El código tiene 6 dígitos'); return; }
+  cargando(true, 'Verificando…');
+  api('api_login', c).then(function (r) { cargando(false); guardarToken(r.token); S.usuario = r.usuario; recargar(true); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+/** Salir: cierra esta app y, si se entró desde la Plataforma, vuelve a ella cerrando también su sesión. */
+function salir() {
+  var t = S.token; guardarToken(null); S.datos = null;
+  try { google.script.run.api_salir(t); } catch (e) {}
+  if (S.portal) { window.open(S.portal + (S.portal.indexOf('?') === -1 ? '?' : '&') + 'salir=1', '_top'); return; }
+  pantallaLogin();
+}
+
+function recargar(primera) {
+  cargando(true);
+  api('api_datos', S.token).then(function (d) {
+    cargando(false); aplicarDatos(d);
+    if (primera) ir(d.usuario.rol === 'Docente' && !d.usuario.jefatura ? 'reportar' : 'casos'); else pintar();
+  }).catch(function (e) { cargando(false); toast(e.message); });
+}
+function aplicarDatos(d) {
+  S.datos = d; S.usuario = d.usuario;
+  $('cab').style.display = 'flex'; $('nav').style.display = 'flex';
+  $('cabS').textContent = d.usuario.nombre + ' · ' + rolTxt(d.usuario);
+  var pend = d.tareas.filter(function (t) { return t.mia && (t.estado === 'Pendiente' || t.estado === 'Vencida'); }).length;
+  $('badgeT').innerHTML = pend ? '<span class="badge">' + pend + '</span>' : '';
+}
+function rolTxt(u) {
+  var r = { Docente: 'Docente', Convivencia: 'Convivencia Escolar', Direccion: 'Equipo directivo', Admin: 'Administración' }[u.rol] || u.rol;
+  return r + (u.jefatura ? ' · Profesor/a jefe ' + u.jefatura : '');
+}
+function ir(v) {
+  S.vista = v;
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
+  window.scrollTo(0, 0); pintar();
+}
+function pintar() {
+  if (!S.datos) return;
+  ({ reportar: vReportar, casos: vCasos, tareas: vTareas, resumen: vResumen })[S.vista]();
+}
+
+// ───────── Reportar
+function vReportar() {
+  var d = S.datos, cursos = d.cursos || [];
+  var ahora = new Date(); ahora.setMinutes(ahora.getMinutes() - ahora.getTimezoneOffset());
+  var optCur = '<option value="">Curso…</option>' + cursos.map(function (c) {
+    return '<option' + (c === S.cursoSel ? ' selected' : '') + ' value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+  var sn = function (name, txt) {
+    return '<div class="preg">' + txt + '</div><div class="sn"><label><input type="radio" name="' + name + '" value="SI"> Sí</label>' +
+      '<label><input type="radio" name="' + name + '" value="NO"> No</label></div>'; };
+  $('app').innerHTML = '<h2>Reportar un hecho</h2>' +
+    '<div class="card"><div class="paso">1 · Estudiantes</div>' +
+    '<label for="fCur">Curso</label><select id="fCur" onchange="S.cursoSel=this.value;llenarEstudiantes()">' + optCur + '</select>' +
+    '<label for="fEst">Estudiante</label><select id="fEst" disabled><option value="">Primero elige el curso</option></select>' +
+    '<label for="fRol">Participación</label><select id="fRol"><option value="Participa">Participó en el hecho</option><option value="Afectado">Afectado/a (víctima)</option></select>' +
+    '<div style="height:8px"></div><button class="btn sec full" onclick="agregarEst()">＋ Agregar a la lista</button>' +
+    '<div class="hint" style="margin-top:6px">Puedes agregar varios estudiantes, del mismo o de distintos cursos. Se crea un caso por cada estudiante que participó (cada uno con su propio debido proceso) y los afectados quedan registrados en todos.</div>' +
+    '<div id="seleccion" class="sel"></div>' +
+    (d.estudiantes.length ? '' : '<div class="alerta">Aún no hay estudiantes cargados en la planilla.</div>') + '</div>' +
+    '<div class="card"><div class="paso">2 · Hecho</div>' +
+    '<label for="fFec">¿Cuándo ocurrió?</label><input id="fFec" type="datetime-local" value="' + ahora.toISOString().slice(0, 16) + '">' +
+    '<label for="fRel">¿Qué pasó? <span class="hint">Describe solo lo observado: quién, qué, dónde. Sin juicios.</span></label>' +
+    '<textarea id="fRel" placeholder="Ej.: En el recreo, los estudiantes se empujaron en la escalera. No se observaron lesiones."></textarea>' +
+    '<label class="switch" style="font-weight:400;margin-top:12px"><input id="fRie" type="checkbox"><span>¿Hay riesgo <b>ahora</b> para la integridad de alguien?</span></label></div>' +
+    '<div class="card"><div class="paso">3 · ¿Podría ser delito?</div>' +
+    '<div class="hint" style="margin-top:8px">Un empujón, manotazo o pelea sin lesiones <b>no es delito</b>. Si respondes No a las tres, no se marcará denuncia.</div>' +
+    sn('qLes', '¿Hay lesiones visibles o alguien necesitó atención médica?') +
+    sn('qArm', '¿Hubo un arma u objeto usado para dañar, o una amenaza seria (de muerte, con arma)?') +
+    sn('qOtr', '¿Hubo connotación sexual, drogas, robo/hurto, o un adulto agredió a un estudiante?') + '</div>' +
+    '<div class="card"><div class="paso">4 · Antecedentes</div>' +
+    '<div class="preg">¿Desea cargar la hoja de vida de los estudiantes involucrados?</div>' +
+    '<div class="sn"><label><input type="radio" name="qHv" value="SI" onchange="S.hv=\'SI\';pintarArchivos()"' + (S.hv === 'SI' ? ' checked' : '') + '> Sí</label>' +
+    '<label><input type="radio" name="qHv" value="NO" onchange="S.hv=\'NO\';pintarArchivos()"' + (S.hv !== 'SI' ? ' checked' : '') + '> No</label></div>' +
+    '<div id="archivos"></div></div>' +
+    '<button class="btn full" onclick="enviarReporte()">Enviar reporte</button>' +
+    '<p class="hint" style="margin-top:10px">Se avisará a los profesores jefe de los cursos involucrados y a Convivencia. La clasificación sugerida la confirma Convivencia.</p>';
+  if (S.cursoSel && cursos.indexOf(S.cursoSel) !== -1) llenarEstudiantes(); else S.cursoSel = '';
+  pintarSeleccion(); pintarArchivos();
+}
+function llenarEstudiantes() {
+  var sel = $('fEst'), cur = $('fCur').value;
+  if (!cur) { sel.innerHTML = '<option value="">Primero elige el curso</option>'; sel.disabled = true; return; }
+  var ya = S.sel.map(function (x) { return x.id; });
+  var lista = S.datos.estudiantes.filter(function (e) { return e.curso === cur && ya.indexOf(e.id) === -1; });
+  sel.innerHTML = '<option value="">Estudiante (' + lista.length + ')…</option>' + lista.map(function (e) {
+    return '<option value="' + esc(e.id) + '">' + esc(e.nombre) + '</option>'; }).join('');
+  sel.disabled = false;
+}
+function agregarEst(silencioso) {
+  var id = $('fEst').value;
+  var e = S.datos.estudiantes.find(function (x) { return String(x.id) === id; });
+  if (!e) { if (!silencioso) toast('Elige un curso y un estudiante'); return false; }
+  S.sel.push({ id: e.id, nombre: e.nombre, curso: e.curso, rol: $('fRol').value });
+  llenarEstudiantes(); pintarSeleccion(); pintarArchivos();
+  return true;
+}
+function quitarEst(id) {
+  S.sel = S.sel.filter(function (x) { return x.id !== id; });
+  if ($('fCur')) llenarEstudiantes();
+  pintarSeleccion(); pintarArchivos();
+}
+function pintarSeleccion() {
+  var c = $('seleccion'); if (!c) return;
+  c.innerHTML = S.sel.length ? S.sel.map(function (x) {
+    return '<span class="tag' + (x.rol === 'Afectado' ? ' af' : '') + '">' + esc(x.nombre) + ' · ' + esc(x.curso) +
+      (x.rol === 'Afectado' ? ' · afectado/a' : '') + '<button aria-label="Quitar" onclick="quitarEst(\'' + esc(x.id) + '\')">×</button></span>'; }).join('')
+    : '<span class="hint">Aún no agregas estudiantes.</span>';
+}
+function pintarArchivos() {
+  var c = $('archivos'); if (!c) return;
+  if (S.hv !== 'SI') { c.innerHTML = ''; return; }
+  if (!S.sel.length) { c.innerHTML = '<div class="hint" style="margin-top:8px">Primero agrega a los estudiantes.</div>'; return; }
+  c.innerHTML = '<div class="hint" style="margin-top:8px">PDF o foto de la hoja de vida (máx. 10 MB c/u). Solo la verán Convivencia y Dirección. Si el análisis con IA está activo, la IA recibe solo el texto, sin nombres ni RUT.</div>' +
+    S.sel.map(function (x) {
+      return '<div class="archivo"><b>' + esc(x.nombre) + '</b> <span class="hint">' + esc(x.curso) + '</span>' +
+        '<input type="file" data-est="' + esc(x.id) + '" accept=".pdf,image/*,.doc,.docx"></div>'; }).join('');
+}
+function leerArchivo(f) {
+  return new Promise(function (ok, mal) {
+    if (f.size > 10 * 1024 * 1024) { mal(new Error('"' + f.name + '" supera 10 MB')); return; }
+    var r = new FileReader();
+    r.onload = function () { ok({ nombre: f.name, tipo: f.type || 'application/octet-stream', b64: String(r.result).split(',')[1] }); };
+    r.onerror = function () { mal(new Error('No se pudo leer "' + f.name + '"')); };
+    r.readAsDataURL(f);
+  });
+}
+function radio(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; }
+function enviarReporte() {
+  if ($('fEst').value) agregarEst(true);          // eligió estudiante pero no tocó "Agregar"
+  if (!S.sel.some(function (x) { return x.rol !== 'Afectado'; })) { toast('Agrega al menos un estudiante que participó'); $('fCur').focus(); return; }
+  var rel = $('fRel').value.trim();
+  if (rel.length < 15) { toast('Describe el hecho con un poco más de detalle'); $('fRel').focus(); return; }
+  var q = { lesiones: radio('qLes'), arma: radio('qArm'), otros: radio('qOtr') };
+  if (!q.lesiones || !q.arma || !q.otros) { toast('Responde las 3 preguntas del paso 3'); return; }
+  var inputs = S.hv === 'SI' ? Array.prototype.slice.call(document.querySelectorAll('#archivos input[type=file]')) : [];
+  var lect = [];
+  inputs.forEach(function (inp) { if (inp.files && inp.files[0]) lect.push(leerArchivo(inp.files[0]).then(function (o) { o.idEstudiante = inp.getAttribute('data-est'); return o; })); });
+  if (S.hv === 'SI' && !lect.length) { toast('Adjunta al menos una hoja de vida o marca No'); return; }
+  cargando(true, lect.length ? 'Subiendo hojas de vida y clasificando…' : 'Guardando y clasificando… (puede tardar unos segundos)');
+  Promise.all(lect).then(function (archivos) {
+    return api('api_reportar', S.token, {
+      estudiantes: S.sel.map(function (x) { return { id: x.id, rol: x.rol }; }),
+      fechaHecho: $('fFec').value, relato: rel, riesgo: $('fRie').checked, indicadores: q, archivos: archivos });
+  }).then(function (r) {
+    cargando(false); aplicarDatos(r.datos); S.sel = []; S.hv = 'NO';
+    var lista = r.casos || (r.caso ? [r.caso] : []);
+    $('app').innerHTML = '<h2>Reporte enviado</h2><div class="ok">' + (lista.length > 1 ? lista.length + ' casos creados (uno por estudiante) y avisados.' :
+        'Caso <b>' + esc(r.id) + '</b> registrado y avisado.') + '</div><div style="height:8px"></div>' +
+      lista.map(tarjetaCaso).join('') +
+      '<div class="fila" style="margin-top:12px"><button class="btn" onclick="ir(\'reportar\')">Reportar otro</button></div>';
+  }).catch(function (e) { cargando(false); toast(e.message); });
+}
+
+// ───────── Casos
+function filtrar(lista) {
+  var f = S.filtro, b = S.busca.toLowerCase();
+  return lista.filter(function (c) {
+    var ab = c.etapa !== 'Cerrado' && c.etapa !== 'Anulado';
+    if (f === 'abiertos' && !ab) return false;
+    if (f === 'criticos' && !(ab && clsU(c.urgencia) === 'cri')) return false;
+    if (f === 'confirmar' && c.etapa !== 'Por confirmar') return false;
+    if (f === 'cerrados' && ab) return false;
+    if (b && (c.estudiante + ' ' + c.falta + ' ' + c.id + ' ' + c.relato).toLowerCase().indexOf(b) === -1) return false;
+    return true;
+  }).sort(function (a, z) { return (ORDEN_U[clsU(a.urgencia)] - ORDEN_U[clsU(z.urgencia)]) || ((a.venceMs || 9e15) - (z.venceMs || 9e15)); });
+}
+function vCasos() {
+  var d = S.datos;
+  var n = function (f) { var g = S.filtro; S.filtro = f; var k = filtrar(d.casos).length; S.filtro = g; return k; };
+  var chips = [['abiertos', 'Abiertos'], ['criticos', '🔴 Críticos'], ['confirmar', 'Por confirmar'], ['cerrados', 'Cerrados'], ['todos', 'Todos']]
+    .map(function (x) { return '<button class="chip' + (S.filtro === x[0] ? ' on' : '') + '" onclick="S.filtro=\'' + x[0] + '\';vCasos()">' + x[1] + ' (' + n(x[0]) + ')</button>'; }).join('');
+  var lista = filtrar(d.casos);
+  $('app').innerHTML = '<h2>Casos</h2><div class="chips">' + chips + '</div>' +
+    '<input type="search" placeholder="Buscar estudiante, falta o N° de caso" value="' + esc(S.busca) + '" oninput="S.busca=this.value;pintarLista()" style="margin-bottom:10px">' +
+    '<div id="lista"></div>';
+  pintarLista(lista);
+}
+function pintarLista(lista) {
+  lista = lista || filtrar(S.datos.casos);
+  $('lista').innerHTML = lista.length ? '<div class="lista2">' + lista.map(tarjetaCaso).join('') + '</div>' :
+    '<div class="vacio">No hay casos con este filtro.</div>';
+}
+function tarjetaCaso(c) {
+  var u = clsU(c.urgencia);
+  return '<button class="card caso u-' + u + '" onclick="abrirCaso(\'' + esc(c.id) + '\')">' +
+    '<div class="top"><div><div class="nom">' + esc(c.estudiante) + '</div><div class="fal">' + esc(c.limitado ? 'Tarea asignada a ti' : (c.falta || 'Clasificando…')) + '</div></div>' +
+    '<div style="text-align:right"><div class="urg t-' + u + '">' + esc(c.urgencia) + '</div><span class="pill">' + esc(c.etapa) + '</span></div></div>' +
+    (c.denuncia && c.etapa !== 'Cerrado' ? '<div class="alerta roja" style="margin:8px 0 0">Denuncia dentro de 24 h</div>' : '') +
+    (c.accion && c.accion !== '—' ? '<div class="acc"><b>Próximo:</b> ' + esc(c.accion) + (c.vence ? ' · <b>vence ' + esc(c.vence) + '</b>' : '') +
+      (c.responsable ? '<br><span class="hint">' + esc(c.responsable) + '</span>' : '') + '</div>' : '') +
+    '<div class="hint" style="margin-top:6px">' + esc(c.id) + ' · ' + esc(c.fecha) + '</div></button>';
+}
+
+// ───────── Detalle del caso
+function abrirCaso(id) {
+  var d = S.datos, c = d.casos.find(function (x) { return x.id === id; });
+  if (!c) { toast('Caso no disponible'); return; }
+  var u = clsU(c.urgencia);
+  var tareas = d.tareas.filter(function (t) { return t.caso === id; }).sort(function (a, z) { return (a.venceMs || 0) - (z.venceMs || 0); });
+  var ab = c.etapa !== 'Cerrado' && c.etapa !== 'Anulado';
+  var h = '<div class="barra"><button onclick="cerrarCaso()" aria-label="Volver">‹</button><div><div style="font-weight:700">' + esc(c.estudiante) +
+    '</div><div style="font-size:12px;color:#cbd5e1">' + esc(c.id) + '</div></div></div><main>';
+  if (c.limitado) {   // tarea asignada: solo lo necesario para cumplirla
+    h += '<div class="alerta">Información reservada (Art. 59 RICE): ves solo lo necesario para tu tarea.</div>' +
+      '<div class="card"><div class="kv"><div>Estudiante</div><div>' + esc(c.estudiante) + '</div><div>Etapa</div><div>' + esc(c.etapa) + '</div></div>' +
+      (c.relato ? '<div class="relato" style="margin-top:10px">' + esc(c.relato) + '</div>' : '') + '</div>' +
+      '<h3>Mis tareas en este caso</h3><div class="card">' + tareas.map(function (t) { return filaTarea(t, true); }).join('') + '</div></main>';
+    $('detalle').innerHTML = h; $('detalle').style.display = 'block'; $('detalle').scrollTop = 0; S.casoAbierto = id;
+    return;
+  }
+  h += '<div class="card caso u-' + u + '" style="cursor:default"><div class="top"><div class="urg t-' + u + '" style="font-size:16px">' + esc(c.urgencia) +
+    '</div><span class="pill">' + esc(c.etapa) + '</span></div>' +
+    (c.accion && c.accion !== '—' ? '<div class="acc"><b>Próxima acción:</b> ' + esc(c.accion) + (c.vence ? '<br><b>Vence:</b> ' + esc(c.vence) : '') +
+      (c.responsable ? '<br><b>Responsable:</b> ' + esc(c.responsable) : '') + '</div>' : '') + '</div>';
+  if (c.denuncia && ab) h += '<div class="alerta roja"><b>Denuncia obligatoria:</b> Carabineros, PDI o Fiscalía dentro de 24 h desde que se supo del hecho (Art. 176 CPP).</div>';
+  if (c.riesgo && ab) h += '<div class="alerta roja">Se reportó riesgo actual para la integridad: adoptar medidas de resguardo hoy.</div>';
+  if (c.revisar) h += '<div class="alerta">⚠️ ' + esc(c.revisar) + '</div>';
+
+  h += '<h3>Hecho</h3><div class="card"><div class="kv"><div>Reportado</div><div>' + esc(c.fecha) + '</div>' +
+    (c.fechaHecho ? '<div>Ocurrió</div><div>' + esc(c.fechaHecho) + '</div>' : '') + '</div>' +
+    '<div class="relato" style="margin-top:10px">' + esc(c.relato) + '</div>' +
+    (c.afectados ? '<div class="kv" style="margin-top:10px"><div>Afectado(s)</div><div>' + esc(c.afectados) + '</div></div>' : '') +
+    (c.indicadores ? '<div class="kv" style="margin-top:6px"><div>Indicadores</div><div>' + esc(txtIndicadores(c.indicadores)) + '</div></div>' : '') + '</div>';
+  var otros = c.hecho ? d.casos.filter(function (x) { return x.hecho === c.hecho && x.id !== c.id; }) : [];
+  if (otros.length) h += '<h3>Mismo hecho · otros estudiantes</h3>' + otros.map(tarjetaCaso).join('');
+  if (d.puedeVerHV) {
+    h += '<h3>Hoja de vida</h3><div class="card">' + (c.hojasVida && c.hojasVida.length ? c.hojasVida.map(function (x) {
+        return '<div style="margin:4px 0">📎 <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nombre) + '</a></div>'; }).join('') :
+      '<div class="hint">Sin hojas de vida adjuntas.</div>') + panoramaHV(c, d) +
+      '<label for="hvArch">Adjuntar hoja de vida</label><input id="hvArch" type="file" accept=".pdf,image/*,.doc,.docx" multiple>' +
+      '<div style="height:8px"></div><button class="btn sec chico" onclick="adjuntarHV(\'' + esc(c.id) + '\')">Subir</button></div>';
+  }
+
+  h += '<h3>Clasificación' + (c.etapa === 'Por confirmar' || c.etapa === 'Reportado' ? ' sugerida por IA' : '') + '</h3><div class="card"><div class="kv">' +
+    '<div>Falta</div><div>' + esc(c.falta || '—') + '</div><div>Gravedad</div><div>' + esc({ LEVE: 'Leve', GRAVE: 'Grave', GRAVISIMA: 'Gravísima' }[c.gravedad] || '—') + '</div>' +
+    '<div>Protocolo</div><div>' + esc(c.protocolo || '—') + '</div><div>Denuncia</div><div>' + (c.denuncia ? '<b class="t-cri">Sí</b>' : 'No') + '</div>' +
+    (c.medida ? '<div>Medida</div><div>' + esc(c.medida) + '</div>' : '') + '</div>' +
+    (c.resumenIA ? '<details style="margin-top:10px"><summary class="hint">Fundamento de la sugerencia</summary><p style="font-size:13px">' + esc(c.resumenIA) + '</p></details>' : '') + '</div>';
+
+  h += '<h3>Tareas del debido proceso</h3><div class="card">' + (tareas.length ? tareas.map(function (t) { return filaTarea(t, true); }).join('') :
+    '<div class="hint">Las tareas aparecen al clasificarse y confirmarse el caso.</div>') +
+    (d.puedeAsignar && ab ? '<div style="margin-top:10px"><button class="btn sec chico" onclick="nuevaTarea(\'' + esc(c.id) + '\')">＋ Nueva tarea para un funcionario</button></div>' : '') + '</div>';
+
+  if (ab && (d.puedeGestionar || d.puedeResolver)) {
+    h += '<h3>Acciones</h3><div class="card">';
+    if (d.puedeGestionar && (c.etapa === 'Por confirmar' || c.etapa === 'Reportado' || c.etapa === 'En investigación')) {
+      var sel = d.catalogo.map(function (x) { return '<option value="' + esc(x.codigo) + '"' + (x.codigo === c.codigo ? ' selected' : '') + '>' + esc(x.etiqueta) + '</option>'; }).join('');
+      h += '<label for="aCod">' + (c.etapa === 'En investigación' ? 'Corregir tipificación' : 'Confirmar tipificación') + '</label><select id="aCod">' + sel + '</select>' +
+        '<label class="switch" style="font-weight:400;margin-top:8px"><input id="aDen" type="checkbox"' + (c.denuncia ? ' checked' : '') + '> Requiere denuncia (hay delito)</label>' +
+        '<div style="height:10px"></div><button class="btn full" onclick="confirmar(\'' + esc(c.id) + '\')">' +
+        (c.etapa === 'En investigación' ? 'Guardar corrección' : 'Confirmar e iniciar investigación') + '</button>';
+    }
+    if (c.etapa === 'En investigación' || c.etapa === 'Resuelto') {
+      var med = d.medidas.map(function (m) { return '<option' + (m === c.medida ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('');
+      if (c.etapa === 'En investigación') h += '<label for="aMed">Resolver: medida aplicada</label><select id="aMed"><option value="">Elegir…</option>' + med + '</select>' +
+        '<div style="height:10px"></div><button class="btn full" onclick="etapa(\'' + esc(c.id) + '\',\'resolver\')">Registrar resolución (notificada)</button>';
+      if (c.etapa === 'Resuelto') h += '<div class="fila"><button class="btn sec" onclick="etapa(\'' + esc(c.id) + '\',\'apelacion\')">Registrar apelación recibida</button>' +
+        '<button class="btn" onclick="etapa(\'' + esc(c.id) + '\',\'cerrar\')">Cerrar caso</button></div>';
+    }
+    if (d.puedeGestionar) h += '<div class="fila" style="margin-top:14px"><button class="btn sec chico" onclick="etapa(\'' + esc(c.id) + '\',\'reclasificar\')">Reclasificar con IA</button>' +
+      '<button class="btn peligro chico" onclick="etapa(\'' + esc(c.id) + '\',\'anular\')">Anular caso</button></div>';
+    h += '</div>';
+  }
+  if (d.puedeResolver) {
+    var hayA = c.actas && c.actas.length;
+    h += '<h3>Acta ' + (c.etapa === 'Anulado' ? 'de anulación' : 'de cierre') + '</h3><div class="card">' +
+      (c.motivoAnulacion ? '<div class="kv" style="margin-bottom:8px"><div>Motivo</div><div>' + esc(c.motivoAnulacion) + '</div></div>' : '') +
+      (hayA ? c.actas.map(function (a) {
+        return '<div style="margin:6px 0">📄 <b>' + esc(a.nombre) + '</b><br><a href="' + esc(a.doc) + '" target="_blank" rel="noopener">Abrir en Google Docs</a>' +
+          (a.pdf ? ' · <a href="' + esc(a.pdf) + '" target="_blank" rel="noopener">PDF</a>' : '') + '</div>'; }).join('') :
+        '<div class="hint">' + (ab ? 'El acta definitiva se genera al cerrar o anular el caso. Puedes ver el borrador, subir documentos y dejar observaciones desde ya.' : 'Aún no se ha generado el acta.') + '</div>') +
+      '<div class="hint" style="margin-top:6px">Una por cada parte: el estudiante del caso y cada afectado/a. Incluye lo realizado en cada tarea, los documentos de respaldo y tus observaciones. Los demás estudiantes aparecen solo con iniciales.</div>' +
+      '<div style="height:8px"></div><button class="btn chico" onclick="abrirPrevia(\'' + esc(c.id) + '\')">👁 Vista previa' + (ab ? ' y documentos' : hayA ? ' / volver a generar' : ' y generar acta') + '</button></div>';
+  }
+  h += '<p class="hint">Información reservada (Art. 59 RICE).</p></main>';
+  $('detalle').innerHTML = h; $('detalle').style.display = 'block'; $('detalle').scrollTop = 0;
+  S.casoAbierto = id;
+}
+function panoramaHV(c, d) {
+  var pan = c.panorama || [], hv = c.hojasVida || [];
+  if (!hv.length) return '';
+  var pend = hv.some(function (x) { return !pan.some(function (p) { return p.archivo && x.url.indexOf(p.archivo) !== -1; }); });
+  var sn = { SI: 'Sí', POSIBLE: 'Posible', NO: 'No' };
+  var fila = function (k, v) { return v ? '<div style="font-size:13px;margin-top:2px"><b>' + k + ':</b> ' + esc(v) + '</div>' : ''; };
+  var li = function (t, a) { return a && a.length ? '<div style="font-size:13px;margin-top:6px"><b>' + t + ':</b><ul style="margin:2px 0 0 18px;padding:0">' +
+    a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : ''; };
+  var out = pan.map(function (p) {
+    return '<div class="archivo" style="background:#fff"><b>' + esc(p.estudiante) + '</b> <span class="pill">' + (p.rol === 'Afectado' ? 'Afectado/a' : 'Participó') + '</span>' +
+      (p.error ? '<div class="alerta">' + esc(p.error) + '</div>' :
+        '<div class="hint" style="margin-top:4px">' + esc(p.periodo || '') + ' · ' + (p.anotaciones_negativas || 0) + ' anotaciones negativas · ' + (p.anotaciones_positivas || 0) + ' positivas' +
+        (p.calidad_documento && p.calidad_documento !== 'LEGIBLE' ? ' · lectura ' + esc(p.calidad_documento.toLowerCase()) : '') + '</div>' +
+        '<p style="font-size:14px;margin:6px 0">' + esc(p.resumen) + '</p>' +
+        (p.rol === 'Afectado' ? fila('Afectado/a antes', sn[p.victimizacion_previa]) :
+          fila('Reiteración', sn[p.reiteracion]) + fila('Medida formativa', { SUFICIENTE: 'parece suficiente', INSUFICIENTE: 'podría no bastar', SIN_INFORMACION: 'sin información' }[p.medida_formativa])) +
+        li('Faltas previas similares', p.faltas_similares) + li('Medidas anteriores', p.medidas_previas) +
+        li('Factores protectores', p.factores_protectores) + li('Señales para derivación', p.senales_derivacion)) +
+      '<div class="hint" style="margin-top:6px">Panorama IA (texto sin nombres ni RUT) · ' + esc(p.fecha) + '. Apoyo para Convivencia: no reemplaza el criterio profesional.</div></div>';
+  }).join('');
+  if (pend) out += '<div class="hint" style="margin-top:8px">' + (d.iaHV ? '⏳ Análisis con IA en curso: aparece en unos minutos (↻ para actualizar).' :
+    'Análisis con IA desactivado (Config → IA_HOJA_VIDA).') + '</div>';
+  return out ? '<div style="margin-top:8px">' + out + '</div>' : '';
+}
+function txtIndicadores(t) {
+  var m = {}; String(t).split('|').forEach(function (p) { var k = p.split(':'); m[k[0]] = k[1]; });
+  var sn = function (v) { return v === 'SI' ? 'Sí' : v === 'NO' ? 'No' : '—'; };
+  return 'Lesiones: ' + sn(m.Lesiones) + ' · Arma/amenaza: ' + sn(m.Arma) + ' · Sexual/drogas/robo/adulto: ' + sn(m.Otros);
+}
+function adjuntarHV(id) {
+  var fs = $('hvArch').files;
+  if (!fs || !fs.length) { toast('Elige uno o más archivos'); return; }
+  var c = S.datos.casos.find(function (x) { return x.id === id; });
+  var est = S.datos.estudiantes.find(function (e) { return c && (e.nombre + ' · ' + e.curso) === c.estudiante; });
+  cargando(true, 'Subiendo…');
+  Promise.all(Array.prototype.map.call(fs, leerArchivo)).then(function (arr) {
+    arr.forEach(function (o) { o.idEstudiante = est ? est.id : ''; });
+    return api('api_adjuntarHojaVida', S.token, id, arr);
+  }).then(function (d) { cargando(false); toast('Hoja de vida adjuntada'); refrescarDetalle(d); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function cerrarCaso() { $('detalle').style.display = 'none'; S.casoAbierto = null; pintar(); }
+function refrescarDetalle(d) { aplicarDatos(d); if (S.casoAbierto) abrirCaso(S.casoAbierto); else pintar(); }
+// ───────── Vista previa del acta (Convivencia / Dirección)
+function evidLista(txt) {
+  return String(txt || '').split('\n').filter(function (x) { return x.trim(); }).map(function (x) {
+    var k = x.indexOf(' | '); return k === -1 ? { nombre: 'Enlace de evidencia', url: x.trim() } : { nombre: x.slice(0, k), url: x.slice(k + 3).trim() }; });
+}
+function abrirPrevia(id) {
+  S.previaId = id;
+  var p = $('previa');
+  if (!p) { p = document.createElement('section'); p.id = 'previa'; document.body.appendChild(p); }
+  p.innerHTML = '<div class="barra"><button onclick="cerrarPrevia()" aria-label="Volver">‹</button><div><div style="font-weight:700">Vista previa del acta</div>' +
+    '<div style="font-size:12px;color:#cbd5e1">' + esc(id) + '</div></div></div><main><div class="vacio">Armando la vista previa…</div></main>';
+  p.style.display = 'block'; p.scrollTop = 0;
+  api('api_vistaPreviaActa', S.token, id, {}).then(pintarPrevia).catch(function (e) { toast(e.message); cerrarPrevia(); });
+}
+function cerrarPrevia() { var p = $('previa'); if (p) p.style.display = 'none'; S.previaId = null; if (S.casoAbierto) abrirCaso(S.casoAbierto); }
+function pintarPrevia(r) {
+  S.previa = r;
+  var docs = r.documentos || [];
+  var h = '<div class="barra"><button onclick="cerrarPrevia()" aria-label="Volver">‹</button><div><div style="font-weight:700">Vista previa del acta</div>' +
+    '<div style="font-size:12px;color:#cbd5e1">' + esc(r.id) + ' · ' + esc(r.etapa) + '</div></div></div><main>';
+  if (!r.puedeGenerar) h += '<div class="alerta">Borrador: el caso aún está <b>' + esc(r.etapa) + '</b>. Puedes revisar y dejar observaciones; el acta definitiva se genera al cerrar o anular el caso.</div>';
+
+  h += '<h3>📎 Documentos del caso (' + docs.length + ')</h3><div class="card">' +
+    (docs.length ? docs.map(function (x) {
+      return '<div style="margin:6px 0">' + (x.enActa ? '📄' : '🔒') + ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nombre) + '</a>' +
+        '<div class="hint">' + esc(x.origen) + '</div></div>'; }).join('') :
+      '<div class="hint">Aún no hay documentos. Los docentes pueden adjuntarlos al marcar sus tareas como hechas, o súbelos aquí.</div>') +
+    '<label for="pvDesc">Adjuntar documento <span class="hint">(acta de entrevista, citación, comprobante de denuncia…)</span></label>' +
+    '<input id="pvDesc" type="text" placeholder="Descripción: ej. Acta de entrevista con apoderado">' +
+    '<input id="pvArch" type="file" multiple accept=".pdf,image/*,.doc,.docx" style="margin-top:8px">' +
+    '<div style="height:8px"></div><button class="btn sec chico" onclick="subirDocCaso()">Subir al caso</button>' +
+    '<div class="hint" style="margin-top:6px">📄 aparece en el acta (solo el nombre) · 🔒 uso interno, no va en el acta.</div></div>';
+
+  h += '<h3>📝 Observaciones de Convivencia Escolar</h3><div class="card">' +
+    '<label for="pvObs">Para el acta del estudiante <span class="hint">(lo que estimes conveniente según el caso; los nombres de otros estudiantes se cambian por iniciales)</span></label>' +
+    '<textarea id="pvObs" placeholder="Ej.: Se realizaron entrevistas con ambas familias. El estudiante reconoció los hechos y se comprometió a…">' + esc(r.obs) + '</textarea>' +
+    (r.hayAfectados ? '<label for="pvObsA">Para el acta de la familia afectada <span class="hint">(apoyos y resguardos; no incluyas la medida de otro estudiante)</span></label>' +
+      '<textarea id="pvObsA" style="min-height:90px" placeholder="Ej.: Se acordó seguimiento semanal con la profesora jefe…">' + esc(r.obsAfectado) + '</textarea>' : '') +
+    '<div class="fila" style="margin-top:10px"><button class="btn sec chico" onclick="refrescarPrevia()">↻ Actualizar vista previa</button>' +
+    '<button class="btn sec chico" onclick="guardarObsActa()">💾 Guardar observaciones</button></div></div>';
+
+  h += '<h3>👁 Así quedará el acta (' + r.actas.length + ')</h3>' +
+    (r.actas.length > 1 ? '<div class="chips">' + r.actas.map(function (a, k) {
+      return '<button class="chip' + (k === (S.previaTab || 0) ? ' on' : '') + '" onclick="S.previaTab=' + k + ';pintarPrevia(S.previa)">' +
+        (a.tipo === 'PARTE' ? 'Estudiante' : 'Afectado/a') + ': ' + esc(a.destinatario) + '</button>'; }).join('') + '</div>' : '') +
+    hojaActa(r.actas[Math.min(S.previaTab || 0, r.actas.length - 1)]);
+
+  h += '<div class="card" style="margin-top:12px">' + (r.puedeGenerar ?
+      '<button class="btn full" onclick="generarActaDesdePrevia()">✅ Generar acta definitiva (Google Docs + PDF)</button>' +
+      '<div class="hint" style="margin-top:6px">Se guardan tus observaciones y se crea un acta por cada parte. Si ya existía, la anterior va a la papelera.</div>' :
+      '<div class="hint">El botón para generar el acta definitiva aparece cuando el caso está Cerrado o Anulado.</div>') + '</div></main>';
+  var p = $('previa'); var y = p.scrollTop; p.innerHTML = h; p.scrollTop = y;
+}
+function hojaActa(a) {
+  if (!a) return '';
+  var h = '<div class="hojaActa"><div class="encActa"><b>COLEGIO PEDREGALES</b><br><span>Convivencia Escolar · Documento reservado</span></div>';
+  a.bloques.forEach(function (b) {
+    if (b.t === 'titulo') h += '<div class="tit">' + esc(b.texto) + '</div><div class="sub">' + esc(b.sub) + '</div>';
+    else if (b.t === 'seccion') h += '<div class="sec">' + esc(b.texto) + '</div>';
+    else if (b.t === 'parrafo') h += '<p>' + esc(b.texto) + '</p>';
+    else if (b.t === 'nota') h += '<p class="nota">' + esc(b.texto) + '</p>';
+    else if (b.t === 'kv') h += '<table>' + b.filas.map(function (f) { return '<tr><th>' + esc(f[0]) + '</th><td>' + esc(f[1] === '' || f[1] == null ? '—' : f[1]) + '</td></tr>'; }).join('') + '</table>';
+    else if (b.t === 'tabla') h += '<table class="lst"><tr>' + b.enc.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr>' +
+      b.filas.map(function (f) { return '<tr>' + f.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+    else if (b.t === 'lista') h += '<ul>' + b.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    else if (b.t === 'firmas') h += '<div class="sec">Firmas</div><div class="firmas">' + b.celdas.map(function (c) {
+      return '<div><div class="linea"></div>' + c.map(esc).join('<br>') + '</div>'; }).join('') + '</div>';
+    else if (b.t === 'pie') h += '<p class="nota">' + esc(b.texto) + '</p>';
+  });
+  return h + '</div>';
+}
+function borradorObs() {
+  var d = { obs: $('pvObs') ? $('pvObs').value : '' };
+  if ($('pvObsA')) d.obsAfectado = $('pvObsA').value;
+  return d;
+}
+function refrescarPrevia() {
+  cargando(true, 'Actualizando vista previa…');
+  api('api_vistaPreviaActa', S.token, S.previaId, borradorObs()).then(function (r) { cargando(false); pintarPrevia(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function guardarObsActa() {
+  cargando(true, 'Guardando observaciones…');
+  api('api_guardarObsActa', S.token, S.previaId, borradorObs()).then(function (r) { cargando(false); toast('Observaciones guardadas'); pintarPrevia(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function subirDocCaso() {
+  var fs = $('pvArch').files;
+  if (!fs || !fs.length) { toast('Elige uno o más archivos'); return; }
+  var desc = $('pvDesc').value.trim();
+  if (desc.length < 3) { toast('Escribe una breve descripción del documento'); $('pvDesc').focus(); return; }
+  var obs = borradorObs();
+  cargando(true, 'Subiendo documentos…');
+  Promise.all(Array.prototype.map.call(fs, leerArchivo)).then(function (arr) {
+    return api('api_adjuntarDocCaso', S.token, S.previaId, arr, desc);
+  }).then(function (r) { cargando(false); toast('Documento(s) adjuntado(s)'); r.obs = obs.obs; if (obs.obsAfectado !== undefined) r.obsAfectado = obs.obsAfectado; pintarPrevia(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function generarActaDesdePrevia() {
+  if (!confirm('¿Generar el acta definitiva? Quedará en Google Docs y PDF para imprimir y entregar.')) return;
+  cargando(true, 'Generando acta(s)… puede tardar unos segundos');
+  api('api_generarActa', S.token, S.previaId, borradorObs()).then(function (r) {
+    cargando(false); toast(r.mensaje || 'Acta generada'); aplicarDatos(r); cerrarPrevia();
+  }).catch(function (e) { cargando(false); toast(e.message); });
+}
+
+function filaTarea(t, enCaso) {
+  var pend = t.estado === 'Pendiente' || t.estado === 'Vencida';
+  var puede = pend && (t.mia || S.datos.puedeGestionar);
+  var c = !enCaso ? S.datos.casos.find(function (x) { return x.id === t.caso; }) : null;
+  return '<div class="tarea"><div style="font-size:13px;min-width:92px" class="urg t-' + clsU(t.semaforo.indexOf('🔴') === 0 ? 'Crítica' : t.semaforo.indexOf('🟡') === 0 ? 'Media' : t.semaforo.indexOf('🟢') === 0 ? 'Baja' : '') + '">' + esc(t.semaforo) + '</div>' +
+    '<div class="q"><div class="a">' + esc(t.accion) + '</div><div class="m">' + (c ? esc(c.estudiante) + ' · ' : '') + (t.vence ? 'Vence ' + esc(t.vence) + ' · ' : '') + esc(t.responsable) +
+    (t.base ? ' · ' + esc(t.base) : '') + '</div>' + (t.obs ? '<div class="m">📝 ' + esc(t.obs) + '</div>' : '') +
+    evidLista(t.evidencia).map(function (e) { return '<div class="m">📎 <a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.nombre) + '</a></div>'; }).join('') +
+    (!enCaso ? '<div class="m"><a href="#" onclick="abrirCaso(\'' + esc(t.caso) + '\');return false">Abrir caso ' + esc(t.caso) + '</a></div>' : '') +
+    (t.nota ? '<div class="m">📌 ' + esc(t.nota) + '</div>' : '') + (t.asignadaPor ? '<div class="m">Asignada por ' + esc(t.asignadaPor) + '</div>' : '') + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:6px">' +
+    (puede ? '<button class="btn chico" onclick="completar(\'' + esc(t.id) + '\')">Hecho</button>' : '') +
+    (pend && enCaso && S.datos.puedeAsignar ? '<button class="btn sec chico" onclick="asignar(\'' + esc(t.id) + '\')">Asignar</button>' : '') + '</div></div>';
+}
+
+// ───────── Acciones
+function completar(id) {
+  var t = S.datos.tareas.find(function (x) { return x.id === id; });
+  $('modalC').innerHTML = '<h2 style="margin-top:0">Marcar como hecha</h2><div class="hint">' + esc(t.accion) + '</div>' +
+    '<label for="mOb">¿Qué se realizó? <span class="hint">(aparece en el acta final del caso: fecha, con quién, acuerdos. Sin juicios ni diagnósticos)</span></label>' +
+    '<textarea id="mOb" style="min-height:110px" placeholder="Ej.: Se entrevistó a la apoderada el 18-11. Se informó el inicio del proceso y se acordó…">' + esc(t.obs) + '</textarea>' +
+    '<label for="mArch">Adjuntar archivos <span class="hint">(acta de entrevista firmada, foto, comprobante · máx. 10 MB c/u)</span></label><input id="mArch" type="file" multiple accept=".pdf,image/*,.doc,.docx">' +
+    '<label for="mEv">O pega un enlace <span class="hint">(opcional)</span></label><input id="mEv" type="url" placeholder="https://drive.google.com/…">' +
+    '<div class="fila" style="margin-top:14px"><button class="btn" onclick="guardarTarea(\'' + esc(id) + '\',false)">Guardar como hecha</button>' +
+    (S.datos.puedeGestionar ? '<button class="btn sec" onclick="guardarTarea(\'' + esc(id) + '\',true)">No aplica</button>' : '') +
+    '<button class="btn sec" onclick="cerrarModal()">Cancelar</button></div>';
+  $('modal').style.display = 'flex';
+}
+function cerrarModal() { $('modal').style.display = 'none'; }
+function optPersonal() {
+  return '<option value="">Elegir…</option>' + (S.datos.personal || []).map(function (p) {
+    return '<option value="' + esc(p.email) + '">' + esc(p.nombre) + ' · ' + esc(p.rol + (p.jefatura ? ' ' + p.jefatura : '')) + '</option>'; }).join('');
+}
+function camposAsignacion(nota) {
+  return '<label for="mPer">Responsable</label><select id="mPer">' + optPersonal() + '</select>' +
+    '<label for="mNo">Nota para la persona <span class="hint">(opcional)</span></label><textarea id="mNo" style="min-height:70px">' + esc(nota || '') + '</textarea>' +
+    '<label class="switch" style="font-weight:400;margin-top:10px"><input id="mRel" type="checkbox"><span>Compartir el relato del hecho <span class="hint">(si no, solo verá la tarea y el estudiante)</span></span></label>';
+}
+function asignar(id) {
+  var t = S.datos.tareas.find(function (x) { return x.id === id; });
+  $('modalC').innerHTML = '<h2 style="margin-top:0">Asignar tarea</h2><div class="hint">' + esc(t.accion) + (t.vence ? ' · vence ' + esc(t.vence) : '') + '</div>' +
+    camposAsignacion(t.nota) +
+    '<div class="fila" style="margin-top:14px"><button class="btn" onclick="guardarAsignacion(\'' + esc(id) + '\')">Asignar y avisar</button>' +
+    '<button class="btn sec" onclick="cerrarModal()">Cancelar</button></div>';
+  $('modal').style.display = 'flex';
+}
+function guardarAsignacion(id) {
+  var em = $('mPer').value;
+  if (!em) { toast('Elige a la persona'); return; }
+  var d = { email: em, nota: $('mNo').value.trim(), compartir: $('mRel').checked };
+  cerrarModal(); cargando(true, 'Asignando…');
+  api('api_asignarTarea', S.token, id, d).then(function (r) { cargando(false); toast('Tarea asignada y avisada por correo'); refrescarDetalle(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function nuevaTarea(idCaso) {
+  var f = new Date(); f.setDate(f.getDate() + 3);
+  var fv = f.getFullYear() + '-' + ('0' + (f.getMonth() + 1)).slice(-2) + '-' + ('0' + f.getDate()).slice(-2);
+  $('modalC').innerHTML = '<h2 style="margin-top:0">Nueva tarea</h2><div class="hint">Caso ' + esc(idCaso) + '</div>' +
+    '<label for="mAcc">¿Qué hay que hacer?</label><textarea id="mAcc" style="min-height:70px" placeholder="Ej.: Acompañar al estudiante en los recreos durante 2 semanas"></textarea>' +
+    '<label for="mVen">Plazo</label><input id="mVen" type="date" value="' + fv + '" style="width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px">' +
+    camposAsignacion('') +
+    '<div class="fila" style="margin-top:14px"><button class="btn" onclick="guardarNuevaTarea(\'' + esc(idCaso) + '\')">Crear y avisar</button>' +
+    '<button class="btn sec" onclick="cerrarModal()">Cancelar</button></div>';
+  $('modal').style.display = 'flex';
+}
+function guardarNuevaTarea(idCaso) {
+  var acc = $('mAcc').value.trim(), em = $('mPer').value, ven = $('mVen').value;
+  if (acc.length < 5) { toast('Describe la tarea'); return; }
+  if (!em) { toast('Elige a la persona'); return; }
+  if (!ven) { toast('Indica el plazo'); return; }
+  var d = { accion: acc, email: em, vence: ven, nota: $('mNo').value.trim(), compartir: $('mRel').checked };
+  cerrarModal(); cargando(true, 'Creando tarea…');
+  api('api_crearTarea', S.token, idCaso, d).then(function (r) { cargando(false); toast('Tarea creada y avisada por correo'); refrescarDetalle(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function guardarTarea(id, noAplica) {
+  var d = { evidencia: $('mEv').value.trim(), obs: $('mOb').value.trim(), noAplica: noAplica };
+  if (noAplica && !d.obs) { toast('Indica en la observación por qué no aplica'); return; }
+  if (!noAplica && d.obs.length < 10) { toast('Describe brevemente qué se realizó (aparece en el acta)'); $('mOb').focus(); return; }
+  var fs = $('mArch') && $('mArch').files ? Array.prototype.slice.call($('mArch').files) : [];
+  cerrarModal(); cargando(true, fs.length ? 'Subiendo archivos y guardando…' : 'Guardando…');
+  Promise.all(fs.map(leerArchivo)).then(function (arr) { d.archivos = arr; return api('api_completarTarea', S.token, id, d); })
+    .then(function (r) { cargando(false); toast('Tarea registrada'); refrescarDetalle(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function confirmar(id) {
+  var cod = $('aCod').value, den = $('aDen').checked;
+  var x = S.datos.catalogo.find(function (k) { return k.codigo === cod; });
+  if (x && x.denuncia && !den && !confirm('Esta falta normalmente exige denuncia. ¿Confirmar SIN denuncia?')) return;
+  cargando(true, 'Confirmando…');
+  api('api_confirmar', S.token, id, { codigo: cod, denunciar: den }).then(function (r) { cargando(false); toast('Caso confirmado: tareas creadas'); refrescarDetalle(r); })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+function etapa(id, accion) {
+  var d = { accion: accion };
+  if (accion === 'resolver') { d.medida = $('aMed').value; if (!d.medida) { toast('Elige la medida'); return; } }
+  if (accion === 'anular') {
+    var mot = prompt('¿Anular este caso? Sus tareas pendientes quedarán como "No aplica".\n\nEscribe el motivo (quedará en el acta de anulación):', '');
+    if (mot === null) return;
+    mot = mot.trim();
+    if (mot.length < 10) { toast('Escribe un motivo de al menos 10 caracteres'); return; }
+    d.motivo = mot;
+  }
+  var preg = { cerrar: '¿Cerrar el caso? Luego verás la vista previa del acta para agregar observaciones y generarla.',
+    reclasificar: '¿Volver a clasificar con IA?', apelacion: '¿Registrar que hoy se recibió la apelación? Se crea el plazo de 10 días hábiles para Dirección.' }[accion];
+  if (preg && !confirm(preg)) return;
+  cargando(true, 'Guardando…');
+  api('api_cambiarEtapa', S.token, id, d).then(function (r) {
+    cargando(false); toast(r.mensaje || 'Listo'); refrescarDetalle(r);
+    if ((accion === 'cerrar' || accion === 'anular') && S.datos.puedeResolver) abrirPrevia(id);
+  })
+    .catch(function (e) { cargando(false); toast(e.message); });
+}
+
+// ───────── Mis tareas
+function vTareas() {
+  var d = S.datos;
+  var mias = d.tareas.filter(function (t) { return t.mia && (t.estado === 'Pendiente' || t.estado === 'Vencida'); })
+    .sort(function (a, z) { return (a.venceMs || 9e15) - (z.venceMs || 9e15); });
+  var vencidas = mias.filter(function (t) { return t.estado === 'Vencida'; }).length;
+  $('app').innerHTML = '<h2>Mis tareas</h2>' + (vencidas ? '<div class="alerta roja">' + vencidas + ' tarea(s) vencida(s)</div>' : '') +
+    (mias.length ? '<div class="card">' + mias.map(function (t) { return filaTarea(t, false); }).join('') + '</div>' :
+      '<div class="vacio">No tienes tareas pendientes. 🎉</div>');
+}
+
+// ───────── Resumen
+function vResumen() {
+  var d = S.datos, ab = d.casos.filter(function (c) { return c.etapa !== 'Cerrado' && c.etapa !== 'Anulado'; });
+  var k = function (l, n, cls) { return '<div class="kpi"><div class="n ' + (cls || '') + '">' + n + '</div><div class="l">' + l + '</div></div>'; };
+  var cu = function (x) { return ab.filter(function (c) { return clsU(c.urgencia) === x; }).length; };
+  var et = ['Reportado', 'Por confirmar', 'En investigación', 'Resuelto'];
+  var venc = d.tareas.filter(function (t) { return t.estado === 'Vencida'; }).length;
+  var porCurso = {};
+  ab.forEach(function (c) { var cur = (c.estudiante.split(' · ')[1] || 'Sin curso'); porCurso[cur] = (porCurso[cur] || 0) + 1; });
+  $('app').innerHTML = '<h2>Resumen</h2><div class="grid">' + k('Casos abiertos', ab.length) + k('🔴 Críticos', cu('cri'), 't-cri') + k('🟠 Alta', cu('alt'), 't-alt') +
+    k('🟡 Media', cu('med'), 't-med') + k('🟢 Baja', cu('baj'), 't-baj') + k('Tareas vencidas', venc, venc ? 't-cri' : '') + '</div>' +
+    '<h3>Por etapa</h3><div class="grid">' + et.map(function (e) { return k(e, ab.filter(function (c) { return c.etapa === e; }).length); }).join('') + '</div>' +
+    '<h3>Por curso</h3><div class="card">' + (Object.keys(porCurso).sort().map(function (c) { return '<div class="fila" style="justify-content:space-between;padding:4px 0"><span>' + esc(c) + '</span><b>' + porCurso[c] + '</b></div>'; }).join('') || '<span class="hint">Sin casos abiertos</span>') + '</div>' +
+    '<h3>Críticos y de alta urgencia</h3>' + (ab.filter(function (c) { var u = clsU(c.urgencia); return u === 'cri' || u === 'alt'; })
+      .sort(function (a, z) { return ORDEN_U[clsU(a.urgencia)] - ORDEN_U[clsU(z.urgencia)]; }).map(tarjetaCaso).join('') || '<div class="vacio">Ninguno 🎉</div>');
+}
+
+iniciar();
+</script>
+</body>
+</html>

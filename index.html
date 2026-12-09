@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Plataforma Pedregales</title>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#15233a;--ink2:#22324d;--paper:#f6f3ec;--line:#e2dccf;--gold:#c99a3a;--red:#a63a2c;--teal:#0f6e66;--tx:#1b2333;--mut:#5b6474}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.oculto{display:none!important}
+.top{background:var(--ink);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;gap:14px}
+.top img{width:46px;height:60px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.top .t{flex:1;line-height:1.2}
+.top .t b{display:block;font-size:18px}
+.top .t span{font-size:13px;color:#c9cfdb}
+.top button{border:1px solid #3a4b6b;background:var(--ink2);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+.login{max-width:400px;margin:24px auto 0;text-align:center}
+.login img{width:110px;height:150px;object-fit:contain;margin-bottom:10px}
+.login h1{font-size:26px;margin:0 0 4px;color:var(--ink)}
+.login p{margin:0 0 22px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+input{width:100%;border:1px solid #c9c1b0;border-radius:12px;padding:14px;font:inherit;font-size:22px;letter-spacing:.3em;text-align:center}
+input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:12px;padding:14px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.hint{font-size:13px;color:var(--mut);margin-top:12px}
+.err{background:#fdf0ee;border:1px solid #f1c7bf;color:#8a2d20;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;text-align:left}
+h2{font-size:24px;margin:0 0 4px;color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 22px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.tj{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;border-top:8px solid var(--ink);transition:transform .12s,box-shadow .12s;min-height:210px}
+a.tj:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(21,35,58,.12)}
+a.tj.conv{border-top-color:var(--red)} a.tj.ment{border-top-color:var(--teal)}
+a.tj .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#f3efe6}
+a.tj .n{font-size:21px;font-weight:700;color:var(--ink)}
+a.tj .r{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+a.tj.conv .r{color:var(--red)} a.tj.ment .r{color:var(--teal)}
+a.tj .d{color:var(--mut);font-size:15px;flex:1}
+a.tj .go{font-weight:700;font-size:15px;color:var(--ink)}
+a.tj.off{pointer-events:none;opacity:.55}
+.vacio{background:#fff;border:1px dashed #c9c1b0;border-radius:16px;padding:26px;text-align:center;color:var(--mut)}
+#cargando{position:fixed;inset:0;background:rgba(246,243,236,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-weight:600;z-index:9}
+.spin{width:38px;height:38px;border:4px solid #e2dccf;border-top-color:var(--ink);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:0 20px 28px}
+</style>
+</head>
+<body>
+<div class="top oculto" id="top">
+  <img id="logoTop" alt="">
+  <div class="t"><b id="tNom">Plataforma Pedregales</b><span id="tCol">Colegio Pedregales</span></div>
+  <button onclick="salir()">Salir</button>
+</div>
+
+<main>
+  <section id="vLogin" class="oculto">
+    <div class="login">
+      <img id="logoLogin" alt="Escudo del colegio">
+      <h1 id="lNom">Plataforma Pedregales</h1>
+      <p id="lCol">Colegio Pedregales</p>
+      <div class="card">
+        <div id="lErr" class="err oculto"></div>
+        <label for="cod">Tu código de acceso</label>
+        <input id="cod" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" onkeydown="if(event.key==='Enter')entrar()">
+        <button class="btn" id="bIn" onclick="entrar()">Entrar</button>
+        <div class="hint">Un solo código para Convivencia Escolar y Mentoring. El ingreso queda guardado en este dispositivo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vInicio" class="oculto">
+    <h2 id="hola">Hola</h2>
+    <p class="sub">Elige con qué quieres trabajar hoy.</p>
+    <div id="tarjetas" class="tarjetas"></div>
+  </section>
+</main>
+<footer id="pie" class="oculto">Datos reservados del colegio · Uso exclusivo del personal</footer>
+<div id="cargando"><div class="spin"></div><div id="cargandoT">Cargando…</div></div>
+
+<script>
+/* Conexión con Apps Script desde una página externa (sin script.google.com: evita el error de varias cuentas de Google). */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwgz2QFx9CPtU9c0R6J5QfhH-cRYVXRLAftgEJDyQxQ6_fdKxgVQ3iYAeXaXbhZE45D/exec';
+  function llamar(fn, args, ok, mal) {
+    fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('El servidor respondió ' + r.status); return r.json(); })
+      .then(function (r) { if (r.ok) { if (ok) ok(r.data); } else if (mal) mal(new Error(r.error)); })
+      .catch(function (e) {
+        var m = String((e && e.message) || e);
+        if (mal) mal(new Error(/Failed to fetch|NetworkError|Load failed|JSON/i.test(m) ? 'Sin conexión con el servidor. Revisa internet e inténtalo de nuevo.' : m));
+      });
+  }
+  function runner(ok, mal) {
+    return new Proxy({}, { get: function (_, p) {
+      if (p === 'withSuccessHandler') return function (f) { return runner(f, mal); };
+      if (p === 'withFailureHandler') return function (f) { return runner(ok, f); };
+      if (p === 'withUserObject') return function () { return runner(ok, mal); };
+      return function () { llamar(p, Array.prototype.slice.call(arguments), ok, mal); };
+    } });
+  }
+  window.google = { script: {
+    get run() { return runner(null, null); },
+    url: { getLocation: function (cb) { var q = {}; new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); setTimeout(function () { cb({ parameter: q, hash: location.hash.slice(1) }); }, 0); } },
+    host: { close: function () {} }
+  } };
+})();
+</script>
+<script>
+var TOKEN = '', RENOVAR = null, VENCE = 0;
+function $(i) { return document.getElementById(i); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function mem(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return ''; } }
+function cargando(on, t) { $('cargando').style.display = on ? 'flex' : 'none'; $('cargandoT').textContent = t || 'Cargando…'; }
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (ok, mal) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
+      var m = String((e && e.message) || e).replace(/^Error:\s*/, '');
+      if (m.indexOf('SESION') !== -1) { TOKEN = ''; mem('portal_token', null); verLogin('Tu sesión expiró. Ingresa tu código.'); }
+      mal(new Error(m.replace('SESION: ', '')));
+    });
+    r[fn].apply(r, args);
+  });
+}
+
+function arrancar() {
+  TOKEN = mem('portal_token');
+  leerParam('salir', function (s) {
+    if (s === '1' && TOKEN) {   // viene de "Salir" dentro de una app: cierra también la Plataforma
+      try { google.script.run.api_salir(TOKEN); } catch (e) {}
+      TOKEN = ''; mem('portal_token', null);
+    }
+    cargarInicio(s === '1');
+  });
+}
+function leerParam(n, cb) {
+  try { google.script.url.getLocation(function (l) { cb((l && l.parameter && l.parameter[n]) || ''); }); } catch (e) { cb(''); }
+}
+function cargarInicio(salio) {
+  cargando(true);
+  api('api_inicio', TOKEN).then(function (r) {
+    cargando(false);
+    ['logoTop', 'logoLogin'].forEach(function (id) { if (r.logo) $(id).src = r.logo; else $(id).style.display = 'none'; });
+    $('tNom').textContent = $('lNom').textContent = r.nombre;
+    $('tCol').textContent = $('lCol').textContent = r.colegio;
+    if (r.usuario) verInicio(r.usuario); else verLogin(salio ? 'Cerraste sesión en la Plataforma y en ambas herramientas.' : '');
+  }).catch(function (e) { cargando(false); verLogin(e.message); });
+}
+
+function verLogin(msg) {
+  clearInterval(RENOVAR);
+  $('top').classList.add('oculto'); $('vInicio').classList.add('oculto'); $('pie').classList.add('oculto');
+  $('vLogin').classList.remove('oculto');
+  $('lErr').textContent = msg || ''; $('lErr').classList.toggle('oculto', !msg);
+  setTimeout(function () { $('cod').focus(); }, 60);
+}
+
+function entrar() {
+  var c = $('cod').value.replace(/\D/g, '');
+  if (c.length !== 6) { verLogin('El código tiene 6 dígitos.'); return; }
+  cargando(true, 'Verificando…');
+  api('api_login', c).then(function (r) {
+    cargando(false); TOKEN = r.token; mem('portal_token', TOKEN); $('cod').value = ''; verInicio(r.usuario);
+  }).catch(function (e) { cargando(false); verLogin(e.message); });
+}
+
+function verInicio(u) {
+  $('vLogin').classList.add('oculto');
+  $('top').classList.remove('oculto'); $('vInicio').classList.remove('oculto'); $('pie').classList.remove('oculto');
+  $('hola').textContent = 'Hola, ' + String(u.nombre).split(' ')[0];
+  pintarTarjetas(u);
+  VENCE = Date.now() + (u.venceSeg - 60) * 1000;
+  clearInterval(RENOVAR);
+  RENOVAR = setInterval(function () { if (Date.now() > VENCE) renovar(); }, 30000);
+}
+
+function pintarTarjetas(u) {
+  var ic = { conv: '⚖️', ment: '🧠' };
+  $('tarjetas').innerHTML = u.tarjetas.length ? u.tarjetas.map(function (t) {
+    return '<a class="tj ' + t.app + (t.url ? '' : ' off') + '" href="' + esc(t.url || '#') + '" target="_top" onclick="return abrir(this)">' +
+      '<div class="ic">' + ic[t.app] + '</div><div class="n">' + esc(t.titulo) + '</div><div class="r">' + esc(t.rol) + '</div>' +
+      '<div class="d">' + esc(t.desc) + '</div><div class="go">' + (t.url ? 'Entrar →' : 'Falta configurar el enlace') + '</div></a>';
+  }).join('') : '<div class="vacio">Tu correo no tiene acceso activo a ninguna herramienta. Escribe a Convivencia o a la administración.</div>';
+}
+
+/** Si el pase ya venció (pantalla abierta mucho rato), pide uno nuevo antes de salir. */
+function abrir(a) {
+  if (Date.now() <= VENCE) { cargando(true, 'Abriendo…'); return true; }
+  renovar(true); return false;
+}
+
+function renovar(avisar) {
+  api('api_tarjetas', TOKEN).then(function (u) {
+    pintarTarjetas(u); VENCE = Date.now() + (u.venceSeg - 60) * 1000;
+    if (avisar) alertaSuave('Listo, vuelve a tocar la herramienta.');
+  }).catch(function () {});
+}
+function alertaSuave(m) { var d = document.createElement('div'); d.className = 'err'; d.style.background = '#eef6f4'; d.style.borderColor = '#bfe0d9'; d.style.color = '#0f5148'; d.textContent = m; $('tarjetas').parentNode.insertBefore(d, $('tarjetas')); setTimeout(function () { d.remove(); }, 4000); }
+
+function salir() { api('api_salir', TOKEN).finally(function () { TOKEN = ''; mem('portal_token', null); verLogin(); }); }
+
+window.addEventListener('pageshow', function () { cargando(false); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden && TOKEN && Date.now() > VENCE) renovar(); });
+arrancar();
+</script>
+</body>
+</html>
